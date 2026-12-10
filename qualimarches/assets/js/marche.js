@@ -1,45 +1,49 @@
-/* QualiMarchés — détail d'une opportunité */
+/* QualiMarchés — détail d'un marché public */
 (function () {
-  const { C, D, icon, esc, fmtDH, fmtDate, fmtLong, addDays, domaine, byId, store, badges, requireAccount, toast, plural } = window.QM;
+  const { C, D, icon, esc, fmtDH, fmtDate, fmtLong, secteur, categorie, byId, store, tags, trow, dueText, requireAccount, toast, plural, waLink } = window.QM;
+  const top = document.querySelector("[data-detail-top]");
   const root = document.querySelector("[data-detail]");
   const id = new URLSearchParams(location.search).get("id");
   const o = byId(id);
 
   if (!o) {
-    root.innerHTML = `<div class="empty" style="margin:60px 0"><h3>Opportunité introuvable</h3>
-      <p>Cette opportunité n'existe pas ou n'est plus disponible.</p>
-      <a class="btn btn-ink" style="margin-top:16px" href="marches.html">Voir toutes les opportunités</a></div>`;
+    top.innerHTML = `<nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><a href="marches.html">Marchés publics</a></nav><h1>Marché introuvable</h1>`;
+    root.innerHTML = `<div class="detail-layout"><div class="empty"><h3>Ce marché n'existe pas ou n'est plus disponible</h3>
+      <p>Il a peut-être été clôturé. Consultez les marchés en cours.</p>
+      <a class="btn btn-ink" style="margin-top:16px" href="marches.html">Voir les marchés en cours</a></div></div>`;
     return;
   }
 
-  const dom = domaine(o.domaine);
+  const cat = categorie(o.categorie);
+  const sect = secteur(o.secteur);
   const typeLabel = D.types[o.type].label;
   const source = D.sources.find((s) => s.id === o.source);
-  document.title = `${o.ref} — ${dom.label} | ${C.name}`;
+  const closed = o.limite < 0;
+  document.title = `${o.ref} — ${o.objet.slice(0, 70)} | ${C.name}`;
   const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute("content", o.objet);
+  if (meta) meta.setAttribute("content", `${typeLabel} ${o.ref} — ${o.objet} ${o.acheteur}, ${o.ville}.`);
 
-  // ---------- Pièces à fournir (liste indicative) ----------
+  // ---------- Pièces à préparer (liste indicative) ----------
   const pieces = {
     "Dossier administratif": [
       ["Déclaration sur l'honneur", "Datée et signée par une personne habilitée"],
       ["Pièces justifiant les pouvoirs du signataire", "Statuts, procès-verbal ou délégation de pouvoir"],
       ...(o.caution ? [[`Caution provisoire — ${fmtDH(o.caution)}`, "Récépissé ou attestation de caution personnelle et solidaire"]] : []),
-      ["Attestations fiscale et sociale", "En cours de validité, lorsqu'elles sont demandées par le règlement"],
-      ...(o.type === "prive" ? [["Présentation de l'organisme", "Références, moyens humains et matériels"]] : [])
+      ["Attestations fiscale et sociale", "En cours de validité, lorsqu'elles sont demandées"]
     ],
-    "Dossier technique": D.piecesTechniques[o.domaine] || [],
+    "Dossier technique": [
+      ...(D.piecesTechniques[o.categorie] || []),
+      ...(o.iso ? [[`Certificat — ${o.iso}`, "Certificat en cours de validité délivré par un organisme accrédité"]] : [])
+    ],
     "Offre financière": o.type === "bc"
       ? [["Devis", "Prix unitaires et total, délai d'exécution, validité de l'offre"]]
-      : o.type === "prive"
-        ? [["Proposition financière", "Décomposition en jours-intervenant et frais"]]
-        : [["Acte d'engagement", "Montant en chiffres et en lettres"], ["Bordereau des prix — détail estimatif", "Cohérent avec l'acte d'engagement"]]
+      : [["Acte d'engagement", "Montant en chiffres et en lettres"], ["Bordereau des prix — détail estimatif", "Cohérent avec l'acte d'engagement"]]
   };
   const key = "pieces_" + o.id;
   const done = new Set(store.get(key));
   let total = 0;
   const piecesHTML = Object.entries(pieces).map(([g, items]) => `
-    <div class="pieces-group"><h3>${esc(g)}</h3>${items.map(([t, s]) => {
+    <div class="pgroup"><h3>${esc(g)}</h3>${items.map(([t, s]) => {
       const pid = `${g}|${t}`; total++;
       const on = done.has(pid);
       return `<label class="piece ${on ? "done" : ""}"><input type="checkbox" data-piece="${esc(pid)}" ${on ? "checked" : ""}>
@@ -49,76 +53,88 @@
   // ---------- Calendrier ----------
   const steps = [
     { t: "Publication de l'avis", d: fmtLong(o.datePub), cls: "" },
-    ...(o.visite != null ? [{ t: "Visite des lieux", d: fmtLong(addDays(o.visite)) + " — se référer au DCE pour l'heure et le lieu", cls: o.visite <= 0 ? "" : "future" }] : []),
+    ...(o.dateVisite ? [{ t: "Visite des lieux", d: `${fmtLong(o.dateVisite)} — heure et lieu précisés dans le DCE`, cls: o.visite <= 0 ? "" : "future" }] : []),
     { t: o.type === "ao" ? "Date limite et ouverture des plis" : "Date limite de remise des offres", d: `${fmtLong(o.dateLimite)} à ${o.heure}`, cls: "key" },
     { t: "Résultats", d: "Publication de l'attributaire et du montant", cls: "future" }
   ];
 
-  // ---------- Similaires ----------
-  const similar = D.opportunites.filter((x) => x.id !== o.id && x.limite >= 0 && (x.domaine === o.domaine || x.normes.some((n) => o.normes.includes(n))))
-    .sort((a, b) => (b.domaine === o.domaine) - (a.domaine === o.domaine) || a.limite - b.limite).slice(0, 4);
+  // ---------- Marchés similaires ----------
+  const similar = D.marches.filter((x) => x.id !== o.id && x.limite >= 0 && (x.secteur === o.secteur || x.categorie === o.categorie))
+    .sort((a, b) => (b.secteur === o.secteur) - (a.secteur === o.secteur) || a.limite - b.limite).slice(0, 4);
 
   const fav = store.has("favoris", o.id), fol = store.has("suivis", o.id);
-  const listHref = o.type === "bc" ? "marches.html?type=bc" : "marches.html";
   const rows = [
-    ["Référence", o.ref], ["Type", typeLabel], ["Source", source ? source.label : "—"], ["Acheteur", o.acheteur],
-    ["Région", o.region], ["Ville / lieu d'exécution", o.ville], ["Date de publication", fmtDate(o.datePub)],
-    ["Date limite", `${fmtDate(o.dateLimite)} à ${o.heure}`],
-    ["Visite des lieux", o.visite != null ? fmtDate(addDays(o.visite)) : "Non prévue"],
-    ["Estimation", fmtDH(o.estimation, true)], ["Caution provisoire", o.caution ? fmtDH(o.caution, true) : "Non exigée"],
-    ["TPE/PME", o.tpe ? "Ouvert / réservé aux TPE/PME" : "Non"], ["Référentiels cités", o.normes.length ? o.normes.join(", ") : "—"],
-    ["Qualification exigée", o.qualification], ["Délai d'exécution", o.duree], ["Procédure", o.procedure]
+    ["Référence", o.ref], ["Type", typeLabel], ["Catégorie", cat.label], ["Secteur", sect.label], ["Source", source ? source.label : "—"],
+    ["Acheteur", o.acheteur], ["Lieu d'exécution", `${o.ville} (${o.region})`], ["Date de publication", fmtDate(o.datePub)],
+    ["Date limite", `${fmtDate(o.dateLimite)} à ${o.heure}`], ["Visite des lieux", o.dateVisite ? fmtDate(o.dateVisite) : "Non prévue"],
+    ["Estimation", fmtDH(o.estimation)], ["Caution provisoire", o.caution ? fmtDH(o.caution) : "Non exigée"],
+    ["Certification citée", o.iso || "Aucune"], ["TPE/PME", o.tpe ? "Ouvert / réservé aux TPE/PME" : "Non précisé"],
+    ["Délai d'exécution", o.duree], ["Procédure", o.procedure]
   ];
+  const waText = `Bonjour, je souhaite être accompagné pour répondre au marché ${o.ref} (${o.acheteur}, ${o.ville}) : ${o.objet}`;
+
+  top.innerHTML = `
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span>
+      <a href="marches.html">Marchés publics</a><span aria-hidden="true">/</span>
+      <a href="marches.html?secteur=${o.secteur}">${esc(sect.label)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(o.ref)}</span></nav>
+    <div class="opp-top"><span class="opp-ref">${esc(o.ref)}</span>${tags(o)}</div>
+    <h1>${esc(o.objet)}</h1>
+    <p>${esc(o.acheteur)} · ${esc(o.ville)}</p>`;
 
   root.innerHTML = `
-    <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>›</span>
-      <a href="${listHref}">${o.type === "bc" ? "Bons de commande" : "Appels d'offres"}</a><span>›</span>
-      <a href="marches.html?domaine=${o.domaine}">${esc(dom.label)}</a><span>›</span><span aria-current="page">${esc(o.ref)}</span></nav>
     <div class="detail-layout">
       <div>
-        <section class="panel detail-head">
-          <div class="opp-top"><span class="opp-ref">${esc(o.ref)}</span>${badges(o)}</div>
-          <h1>${esc(o.objet)}</h1>
-          <div class="buyer">${esc(o.acheteur)} · ${esc(o.ville)}</div>
+        <section class="panel" aria-label="En bref">
           <div class="facts-grid">
             <div class="fact"><small>Acheteur</small><div>${icon("building")}<span>${esc(o.acheteur)}</span></div></div>
             <div class="fact"><small>Lieu d'exécution</small><div>${icon("pin")}<span>${esc(o.ville)}, ${esc(o.region)}</span></div></div>
             <div class="fact"><small>Date limite</small><div>${icon("calendar")}<span>${fmtDate(o.dateLimite)} à ${esc(o.heure)}</span></div></div>
+            <div class="fact"><small>Catégorie</small><div>${icon(cat.icon)}<span>${esc(cat.label)}</span></div></div>
             <div class="fact"><small>Procédure</small><div>${icon("file")}<span>${esc(o.procedure)}</span></div></div>
-            <div class="fact"><small>Domaine</small><div>${icon(dom.icon)}<span>${esc(dom.label)}</span></div></div>
             <div class="fact"><small>Délai d'exécution</small><div>${icon("clock")}<span>${esc(o.duree)}</span></div></div>
           </div>
+          ${o.iso ? `<div class="iso-hint">${icon("seal")}<span><b>${esc(o.iso)}</b> — pas encore certifié ? <a href="audit.html">Notre accompagnement à la certification</a></span></div>` : ""}
         </section>
 
         <section class="panel" aria-labelledby="h-info"><h2 id="h-info">Informations clés</h2>
-          <table class="info-table"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+          <table class="info"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
         </section>
 
-        <section class="panel" aria-labelledby="h-pieces"><h2 id="h-pieces">Lecture du DCE : pièces à préparer <small data-progress-label></small></h2>
+        <section class="panel" aria-labelledby="h-pieces"><h2 id="h-pieces">Pièces à préparer <small data-progress-label></small></h2>
           <div class="progress" aria-hidden="true"><div data-progress></div></div>
           ${piecesHTML}
-          <p class="form-note">Liste indicative générée à partir du type de mission. Le règlement de consultation du DCE fait toujours foi. Votre progression est enregistrée sur cet appareil.</p>
+          <p class="note">Liste indicative selon la catégorie du marché. Le règlement de consultation fait toujours foi. Votre progression est enregistrée sur cet appareil.</p>
         </section>
 
         <section class="panel" aria-labelledby="h-cal"><h2 id="h-cal">Calendrier</h2>
           <ol class="timeline">${steps.map((s) => `<li class="${s.cls}"><i></i><div><b>${esc(s.t)}</b><small>${esc(s.d)}</small></div></li>`).join("")}</ol>
         </section>
+
+        ${similar.length ? `<section aria-labelledby="h-sim"><h2 id="h-sim" class="sim-title">Marchés similaires</h2>
+          <div class="tender-list">${similar.map(trow).join("")}</div></section>` : ""}
       </div>
 
-      <aside>
-        <div class="panel side-card">
-          <div class="countdown ${o.limite <= 5 ? "urgent" : ""}"><span>Clôture dans</span><strong>${o.limite <= 0 ? "Aujourd'hui" : plural(o.limite, "jour", "jours")}</strong><small>${fmtLong(o.dateLimite)} à ${esc(o.heure)}</small></div>
-          <div class="money"><small>Estimation</small><strong>${fmtDH(o.estimation, true)}</strong></div>
-          <div class="money caution"><small>Caution provisoire</small><strong>${o.caution ? fmtDH(o.caution, true) : "Non exigée"}</strong></div>
-          ${o.dce ? `<button class="btn btn-blue" type="button" data-dce>${icon("download")} Télécharger le DCE</button>` : `<button class="btn btn-outline" type="button" disabled title="Le DCE sera ajouté dès sa publication">DCE non encore disponible</button>`}
-          <button class="btn btn-outline btn-fav ${fav ? "is-on" : ""}" type="button" data-fav="${o.id}" aria-pressed="${fav}">${icon("star")} ${fav ? "Dans vos favoris" : "Ajouter aux favoris"}</button>
-          <button class="btn btn-outline btn-follow ${fol ? "is-on" : ""}" type="button" data-follow="${o.id}" aria-pressed="${fol}">${fol ? "Marché suivi" : "Suivre ce marché"}</button>
-          <button class="btn btn-outline" type="button" data-ics>${icon("calendar")} Ajouter à mon agenda</button>
-          <button class="btn btn-teal" type="button" data-whatsapp>${icon("whatsapp")} Être accompagné</button>
+      <aside class="side">
+        <div class="panel">
+          <div class="countdown ${o.limite <= 7 ? "soon" : ""}"><span>${closed ? "Marché" : "Clôture"}</span><strong>${closed ? "Clôturé" : o.limite <= 1 ? dueText(o) : "dans " + plural(o.limite, "jour", "jours")}</strong><small>${fmtLong(o.dateLimite)} à ${esc(o.heure)}</small></div>
+          <div class="money est"><small>Estimation</small><strong>${fmtDH(o.estimation)}</strong></div>
+          <div class="money"><small>Caution provisoire</small><strong>${o.caution ? fmtDH(o.caution) : "Non exigée"}</strong></div>
+          ${o.dce ? `<button class="btn btn-cobalt" type="button" data-dce>${icon("download")} Télécharger le DCE</button>` : `<button class="btn btn-line" type="button" disabled>DCE pas encore disponible</button>`}
+          <button class="btn btn-line ${fav ? "is-on" : ""}" type="button" data-fav="${o.id}" aria-pressed="${fav}">${icon("star")} ${fav ? "Sauvegardé" : "Sauvegarder"}</button>
+          <button class="btn btn-line ${fol ? "is-on" : ""}" type="button" data-follow="${o.id}" aria-pressed="${fol}">${icon("bell")} ${fol ? "Marché suivi" : "Suivre ce marché"}</button>
+          <button class="btn btn-line" type="button" data-ics>${icon("calendar")} Ajouter à mon agenda</button>
         </div>
-        ${similar.length ? `<div class="panel"><h2 style="font-size:17px">Opportunités similaires</h2><div class="similar">${similar.map((s) => `
-          <a href="marche.html?id=${s.id}"><b>${esc(s.objet.length > 90 ? s.objet.slice(0, 88) + "…" : s.objet)}</b>
-          <small>${esc(s.ville)} · ${fmtDH(s.estimation)} · limite dans ${s.limite} j</small></a>`).join("")}</div></div>` : ""}
+        <div class="help-card on-dark">
+          <h3>Besoin d'aide pour ce marché ?</h3>
+          <p>Nous analysons le DCE et préparons avec vous une offre conforme, dans les délais.</p>
+          <ul class="ticks">
+            <li>Vérification de votre éligibilité</li>
+            <li>Montage des dossiers et relecture</li>
+            <li>Assistance au dépôt</li>
+          </ul>
+          <button class="btn btn-coral btn-block" type="button" data-quote="ao" data-marche="${o.id}">${icon("handshake")} Être accompagné</button>
+          <a class="btn btn-light btn-block" href="${waLink(waText)}" target="_blank" rel="noopener">${icon("whatsapp")} En parler sur WhatsApp</a>
+        </div>
       </aside>
     </div>`;
 
@@ -131,14 +147,15 @@
   root.addEventListener("change", (e) => {
     const cb = e.target.closest("[data-piece]");
     if (!cb) return;
-    cb.checked ? done.add(cb.dataset.piece) : done.delete(cb.dataset.piece);
+    if (cb.checked) done.add(cb.dataset.piece); else done.delete(cb.dataset.piece);
     cb.closest(".piece").classList.toggle("done", cb.checked);
     store.set(key, [...done]);
     progress();
   });
   progress();
 
-  root.querySelector("[data-dce]")?.addEventListener("click", () => requireAccount("télécharger le DCE"));
+  const dce = root.querySelector("[data-dce]");
+  if (dce) dce.addEventListener("click", () => requireAccount("télécharger le dossier de consultation"));
 
   // ---------- Export agenda (.ics) ----------
   root.querySelector("[data-ics]").addEventListener("click", () => {
@@ -157,6 +174,7 @@
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
     a.download = `${o.ref.replace(/[^\w-]+/g, "_")}.ics`;
     document.body.appendChild(a); a.click(); a.remove();
-    toast("Événement ajouté (rappel 2 jours avant)");
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast("Date limite ajoutée à votre agenda (rappel 2 jours avant)");
   });
 })();

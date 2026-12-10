@@ -3,47 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connexion | QualiMarchés</title>
-<meta name="description" content="Connectez-vous à votre espace QualiMarchés.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b1a33">
+<title>Espace client — connexion | QualiMarchés</title>
+<meta name="description" content="Connectez-vous à votre espace client : alertes marchés publics, marchés suivis, favoris et suivi de vos demandes d'accompagnement.">
+<meta name="theme-color" content="#2443e0">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="connexion">
 <div id="site-header"></div>
 
 <main id="main">
-  <div class="auth-wrap">
-    <aside class="auth-side">
-      <span class="eyebrow" style="color:var(--gold-2)">QualiMarchés</span>
-      <h2>Bon retour parmi nous.</h2>
-      <p>Retrouvez vos alertes, vos marchés suivis et vos favoris.</p>
-      <ul class="check-list">
-        <li>Appels d'offres, bons de commande et consultations privées de votre métier</li>
-        <li>Alertes par domaine, norme et région</li>
-        <li>Lecture du DCE, suivi des marchés et favoris</li>
-        <li>Annonces de partenariat entre cabinets, laboratoires et experts</li>
+  <div class="auth">
+    <aside class="auth-side zellige on-dark">
+      <span class="kicker">Espace client</span>
+      <h2>Bon retour parmi nous</h2>
+      <p>Retrouvez vos alertes, vos marchés suivis et l'avancement de vos dossiers.</p>
+      <ul class="ticks">
+        <li>Alertes marchés publics par secteur et par ville</li>
+        <li>Marchés sauvegardés et suivis</li>
+        <li>Suivi de vos demandes d'accompagnement</li>
+        <li>Accès à vos outils qualité</li>
       </ul>
     </aside>
     <div class="auth-main">
       <div class="auth-card">
         <h1>Se connecter</h1>
-        <p class="sub">Accédez à votre espace cabinet.</p>
+        <p class="sub">Accédez à votre espace client.</p>
         <form data-auth="login" novalidate>
-          <div class="form-field"><label for="l-mail">E-mail professionnel</label><input class="input" id="l-mail" name="email" type="email" autocomplete="email" required placeholder="vous@cabinet.ma"></div>
-          <div class="form-field"><label for="l-pass">Mot de passe</label><input class="input" id="l-pass" name="password" type="password" autocomplete="current-password" required minlength="8"></div>
-          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px">
-            <label class="checkbox"><input type="checkbox" name="remember"> Se souvenir de moi</label>
-            <a href="#" data-forgot style="color:var(--blue)">Mot de passe oublié ?</a>
+          <div class="field"><label for="l-mail">E-mail</label><input class="input" id="l-mail" name="email" type="email" autocomplete="email" required placeholder="vous@entreprise.ma"></div>
+          <div class="field"><label for="l-pass">Mot de passe</label><input class="input" id="l-pass" name="password" type="password" autocomplete="current-password" required minlength="8"></div>
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14.5px">
+            <label class="check"><input type="checkbox" name="remember"> <span>Se souvenir de moi</span></label>
+            <a href="#" data-forgot style="color:var(--cobalt);font-weight:700">Mot de passe oublié ?</a>
           </div>
           <div data-msg role="alert"></div>
-          <button class="btn btn-ink btn-lg btn-block" type="submit">Se connecter</button>
+          <button class="btn btn-cobalt btn-lg btn-block" type="submit">Se connecter</button>
         </form>
-        <p class="auth-switch">Pas encore de compte ? <a href="inscription.html">Créer un compte gratuitement</a></p>
+        <p class="auth-switch">Pas encore d'espace ? <a href="inscription.html">Créer mon espace gratuit</a></p>
       </div>
     </div>
   </div>

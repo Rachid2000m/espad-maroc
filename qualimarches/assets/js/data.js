@@ -1,44 +1,42 @@
 /* ---------------------------------------------------------
-   Données de démonstration.
-   Les annonces ci-dessous sont des EXEMPLES fictifs destinés à
-   illustrer la plateforme. Remplacez ce fichier (ou branchez une
-   API) pour publier les véritables opportunités — voir README.
+   Données du site.
+   Les MARCHÉS ci-dessous sont des EXEMPLES fictifs destinés à
+   illustrer la plateforme. Remplacez le tableau `marches` (ou
+   branchez une API) pour publier les vrais marchés — voir README.
 
-   Les dates sont exprimées en jours relatifs à aujourd'hui
-   (pub = publié il y a N jours, limite = date limite dans N jours)
-   afin que la démonstration reste toujours à jour.
+   Dates relatives à aujourd'hui : pub = publié il y a N jours,
+   limite = date limite dans N jours, visite = visite des lieux dans N jours.
    --------------------------------------------------------- */
 window.QM_DATA = (function () {
 
-  const domaines = [
-    { id: "audit",          label: "Audit & certification",            icon: "seal",    desc: "Audits ISO tierce partie, audits fournisseurs, audits blancs." },
-    { id: "controle",       label: "Contrôle technique & inspection",   icon: "shield",  desc: "Installations électriques, levage, ascenseurs, sécurité incendie, CND." },
-    { id: "expertise",      label: "Expertise & évaluation",            icon: "scale",   desc: "Expertises techniques, évaluations immobilières, sinistres, évaluations de programmes." },
-    { id: "metrologie",     label: "Métrologie & étalonnage",           icon: "gauge",   desc: "Étalonnage, vérification et suivi métrologique des instruments de mesure." },
-    { id: "essais",         label: "Essais & laboratoires",             icon: "flask",   desc: "Analyses d'eau, essais matériaux, contrôle qualité des travaux." },
-    { id: "hse",            label: "HSE & environnement",               icon: "leaf",    desc: "Audits HSE, évaluation des risques, études et audits environnementaux." },
-    { id: "energie",        label: "Audit énergétique",                 icon: "bolt",    desc: "Audits énergétiques réglementaires, ISO 50001, efficacité énergétique." },
-    { id: "accompagnement", label: "Accompagnement & formation qualité", icon: "users",   desc: "Mise en place de systèmes de management, formation, AMO qualité." }
+  const categories = [
+    { id: "travaux", label: "Travaux", icon: "crane" },
+    { id: "services", label: "Services", icon: "briefcase" },
+    { id: "fournitures", label: "Fournitures", icon: "box" }
   ];
 
-  const normes = [
-    "ISO 9001", "ISO 14001", "ISO 45001", "ISO 22000 / HACCP", "ISO/IEC 27001",
-    "ISO 50001", "ISO/IEC 17025", "ISO/IEC 17020", "ISO 15189", "ISO 37001", "ISO 19011"
+  const secteurs = [
+    { id: "btp", label: "BTP & génie civil" },
+    { id: "eau", label: "Eau & assainissement" },
+    { id: "electricite", label: "Électricité & énergie" },
+    { id: "informatique", label: "Informatique & télécoms" },
+    { id: "nettoyage", label: "Nettoyage & gardiennage" },
+    { id: "etudes", label: "Études, conseil & qualité" },
+    { id: "medical", label: "Santé & laboratoire" },
+    { id: "bureau", label: "Fournitures & mobilier" },
+    { id: "vehicules", label: "Véhicules & transport" },
+    { id: "formation", label: "Formation & événementiel" },
+    { id: "restauration", label: "Restauration & alimentation" },
+    { id: "espaces", label: "Espaces verts & environnement" }
   ];
 
   const sources = [
-    { id: "portail",       label: "Portail des marchés publics" },
+    { id: "portail", label: "Portail des marchés publics" },
     { id: "etablissements", label: "Établissements publics" },
-    { id: "collectivites", label: "Collectivités territoriales" },
-    { id: "prive",         label: "Consultations privées" },
-    { id: "bailleurs",     label: "Bailleurs internationaux" }
+    { id: "collectivites", label: "Collectivités territoriales" }
   ];
 
-  const types = {
-    ao:    { label: "Appel d'offres",       short: "AO" },
-    bc:    { label: "Bon de commande",      short: "BC" },
-    prive: { label: "Consultation privée",  short: "Privé" }
-  };
+  const types = { ao: { label: "Appel d'offres" }, bc: { label: "Bon de commande" } };
 
   const regions = {
     "Tanger-Tétouan-Al Hoceïma": ["Tanger", "Tétouan", "Al Hoceïma", "Larache"],
@@ -47,7 +45,7 @@ window.QM_DATA = (function () {
     "Rabat-Salé-Kénitra": ["Rabat", "Salé", "Kénitra"],
     "Béni Mellal-Khénifra": ["Béni Mellal", "Khouribga"],
     "Casablanca-Settat": ["Casablanca", "Mohammedia", "El Jadida", "Settat", "Berrechid"],
-    "Marrakech-Safi": ["Marrakech", "Safi"],
+    "Marrakech-Safi": ["Marrakech", "Safi", "Essaouira"],
     "Drâa-Tafilalet": ["Errachidia", "Ouarzazate"],
     "Souss-Massa": ["Agadir", "Taroudant"],
     "Guelmim-Oued Noun": ["Guelmim"],
@@ -55,428 +53,340 @@ window.QM_DATA = (function () {
     "Dakhla-Oued Ed-Dahab": ["Dakhla"]
   };
   const regionOf = {};
-  Object.keys(regions).forEach(r => regions[r].forEach(v => { regionOf[v] = r; }));
+  Object.keys(regions).forEach((r) => regions[r].forEach((v) => { regionOf[v] = r; }));
 
-  // ---- Opportunités (exemples) ----
-  const opportunites = [
-    { id: 101, ref: "12/ORE-CS/2026", type: "ao", source: "etablissements", domaine: "audit", normes: ["ISO 9001"],
-      objet: "Audit de certification ISO 9001:2015 du système de management de la qualité — cycle de trois ans (audit initial et deux audits de surveillance) pour quatre sites.",
-      acheteur: "Office régional de distribution d'eau et d'électricité", ville: "Casablanca", pub: 0, limite: 26, heure: "10:00",
-      estimation: 420000, caution: 8000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: null, duree: "36 mois",
-      qualification: "Organisme de certification accrédité ISO/IEC 17021-1 pour le secteur concerné" },
-
-    { id: 102, ref: "07/DR-KEN/2026", type: "ao", source: "portail", domaine: "controle", normes: ["ISO/IEC 17020"],
-      objet: "Contrôle technique réglementaire des installations électriques, des moyens de secours et des appareils de levage des sites de la direction régionale.",
-      acheteur: "Direction régionale de l'équipement", ville: "Kénitra", pub: 1, limite: 19, heure: "11:00",
-      estimation: 268800, caution: 5000, procedure: "Appel d'offres ouvert simplifié", dce: true, tpe: true, visite: 8, duree: "12 mois",
-      qualification: "Organisme d'inspection agréé, inspecteurs habilités" },
-
-    { id: 103, ref: "03/LRA/2026", type: "ao", source: "etablissements", domaine: "metrologie", normes: ["ISO/IEC 17025"],
-      objet: "Étalonnage et vérification métrologique des équipements de mesure du laboratoire central : balances, thermomètres, manomètres, étuves et enceintes climatiques.",
+  // ---- Marchés (exemples) ----
+  // iso : certification ou référentiel cité dans l'avis (null si aucun)
+  const marches = [
+    { id: 201, ref: "18/DPS-TRD/2026", type: "ao", source: "portail", categorie: "travaux", secteur: "btp",
+      objet: "Travaux de construction d'un centre de santé de proximité avec logement de fonction.",
+      acheteur: "Délégation provinciale de la santé", ville: "Taroudant", pub: 0, limite: 24, heure: "10:00",
+      estimation: 4850000, caution: 75000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: 8, duree: "12 mois" },
+    { id: 202, ref: "07/PREF-RBT/2026", type: "ao", source: "portail", categorie: "services", secteur: "nettoyage",
+      objet: "Nettoyage et entretien des locaux administratifs de la préfecture (lot unique).",
+      acheteur: "Préfecture — services généraux", ville: "Rabat", pub: 1, limite: 19, heure: "11:00",
+      estimation: 1180000, caution: 20000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO 9001 demandée", visite: 6, duree: "12 mois" },
+    { id: 203, ref: "12/CU-KEN/2026", type: "ao", source: "collectivites", categorie: "fournitures", secteur: "informatique",
+      objet: "Acquisition de matériel informatique et de licences bureautiques pour les services communaux.",
+      acheteur: "Commune urbaine de Kénitra", ville: "Kénitra", pub: 0, limite: 16, heure: "10:00",
+      estimation: 960000, caution: 15000, procedure: "Appel d'offres ouvert", dce: true, tpe: true, iso: null, visite: null, duree: "60 jours" },
+    { id: 204, ref: "BC-14/DPA-MKN/2026", type: "bc", source: "etablissements", categorie: "fournitures", secteur: "bureau",
+      objet: "Achat de fournitures de bureau et de consommables d'impression.",
+      acheteur: "Direction provinciale de l'agriculture", ville: "Meknès", pub: 2, limite: 6, heure: "12:00",
+      estimation: 86000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: null, duree: "15 jours" },
+    { id: 205, ref: "05/EPR-CS/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "etudes",
+      objet: "Assistance technique pour la mise en place d'un système de management de la qualité ISO 9001 jusqu'à la certification.",
+      acheteur: "Établissement public régional", ville: "Casablanca", pub: 1, limite: 28, heure: "10:00",
+      estimation: 640000, caution: 10000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO 9001", visite: null, duree: "12 mois" },
+    { id: 206, ref: "21/CU-BRC/2026", type: "ao", source: "collectivites", categorie: "travaux", secteur: "eau",
+      objet: "Travaux d'extension du réseau d'assainissement liquide des quartiers périphériques (2 lots).",
+      acheteur: "Commune urbaine de Berrechid", ville: "Berrechid", pub: 3, limite: 22, heure: "10:00",
+      estimation: 7300000, caution: 110000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: 9, duree: "10 mois" },
+    { id: 207, ref: "09/CHR-FES/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "medical",
+      objet: "Maintenance préventive et curative des équipements biomédicaux du centre hospitalier régional.",
+      acheteur: "Centre hospitalier régional", ville: "Fès", pub: 2, limite: 20, heure: "10:00",
+      estimation: 1450000, caution: 25000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO 9001 demandée", visite: 7, duree: "24 mois" },
+    { id: 208, ref: "BC-08/AREP-AGA/2026", type: "bc", source: "etablissements", categorie: "services", secteur: "formation",
+      objet: "Organisation d'une session de formation en management de projet au profit des cadres.",
+      acheteur: "Agence régionale d'exécution des projets", ville: "Agadir", pub: 0, limite: 8, heure: "12:00",
+      estimation: 120000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: null, duree: "1 mois" },
+    { id: 209, ref: "16/CHU-MKH/2026", type: "ao", source: "etablissements", categorie: "fournitures", secteur: "medical",
+      objet: "Fourniture et installation de matériel de laboratoire d'analyses médicales.",
+      acheteur: "Centre hospitalier universitaire", ville: "Marrakech", pub: 4, limite: 27, heure: "10:00",
+      estimation: 2100000, caution: 35000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO 9001 et ISO 13485 demandées", visite: null, duree: "90 jours" },
+    { id: 210, ref: "11/CU-SAF/2026", type: "ao", source: "collectivites", categorie: "travaux", secteur: "electricite",
+      objet: "Travaux d'entretien et de modernisation du réseau d'éclairage public en technologie LED.",
+      acheteur: "Commune urbaine de Safi", ville: "Safi", pub: 1, limite: 14, heure: "11:00",
+      estimation: 2640000, caution: 40000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: 5, duree: "8 mois" },
+    { id: 211, ref: "06/DPE-KHB/2026", type: "ao", source: "portail", categorie: "services", secteur: "nettoyage",
+      objet: "Gardiennage et surveillance des établissements scolaires de la province.",
+      acheteur: "Direction provinciale de l'éducation nationale", ville: "Khouribga", pub: 3, limite: 18, heure: "10:00",
+      estimation: 1920000, caution: 30000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: null, duree: "12 mois" },
+    { id: 212, ref: "BC-03/CR-STT/2026", type: "bc", source: "collectivites", categorie: "fournitures", secteur: "vehicules",
+      objet: "Acquisition d'un véhicule utilitaire au profit de la commune.",
+      acheteur: "Commune rurale de la province de Settat", ville: "Settat", pub: 1, limite: 7, heure: "10:00",
+      estimation: 230000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: null, duree: "30 jours" },
+    { id: 213, ref: "04/AU-TNG/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "informatique",
+      objet: "Développement et hébergement d'une plateforme de gestion des réclamations des usagers.",
+      acheteur: "Agence urbaine", ville: "Tanger", pub: 2, limite: 25, heure: "10:00",
+      estimation: 1350000, caution: 20000, procedure: "Appel d'offres ouvert", dce: true, tpe: true, iso: "ISO/IEC 27001 appréciée", visite: null, duree: "8 mois" },
+    { id: 214, ref: "13/AREF-BM/2026", type: "ao", source: "etablissements", categorie: "fournitures", secteur: "restauration",
+      objet: "Fourniture de denrées alimentaires pour les internats de la région (8 lots).",
+      acheteur: "Académie régionale d'éducation et de formation", ville: "Béni Mellal", pub: 9, limite: 17, heure: "10:00",
+      estimation: 3400000, caution: 50000, procedure: "Appel d'offres ouvert", dce: true, tpe: true, iso: "ISO 22000 / HACCP demandée", visite: null, duree: "12 mois" },
+    { id: 215, ref: "BC-19/ORMVA-OZZ/2026", type: "bc", source: "etablissements", categorie: "services", secteur: "espaces",
+      objet: "Entretien des espaces verts du siège et des annexes.",
+      acheteur: "Office régional de mise en valeur agricole", ville: "Ouarzazate", pub: 2, limite: 9, heure: "11:00",
+      estimation: 145000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: 3, duree: "6 mois" },
+    { id: 216, ref: "02/ONE-DKH/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "etudes",
+      objet: "Étude d'impact environnemental et social d'un projet de station de dessalement.",
+      acheteur: "Office national de l'eau — direction régionale", ville: "Dakhla", pub: 10, limite: 33, heure: "10:00",
+      estimation: 2900000, caution: 45000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO 14001 appréciée", visite: null, duree: "9 mois" },
+    { id: 217, ref: "08/PROV-ESS/2026", type: "ao", source: "portail", categorie: "travaux", secteur: "btp",
+      objet: "Travaux d'aménagement et de réhabilitation de la médina — tranche 2.",
+      acheteur: "Province d'Essaouira", ville: "Essaouira", pub: 9, limite: 30, heure: "10:00",
+      estimation: 9800000, caution: 150000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: 10, duree: "18 mois" },
+    { id: 218, ref: "BC-27/IFP-CS/2026", type: "bc", source: "etablissements", categorie: "services", secteur: "etudes",
+      objet: "Audit interne qualité et préparation à l'audit de surveillance ISO 9001.",
+      acheteur: "Institut public de formation", ville: "Casablanca", pub: 0, limite: 5, heure: "12:00",
+      estimation: 48000, caution: 0, procedure: "Bon de commande", dce: false, tpe: true, iso: "ISO 9001", visite: null, duree: "15 jours" },
+    { id: 219, ref: "19/CU-OUJ/2026", type: "ao", source: "collectivites", categorie: "fournitures", secteur: "informatique",
+      objet: "Fourniture et installation d'équipements de vidéosurveillance urbaine.",
+      acheteur: "Commune urbaine d'Oujda", ville: "Oujda", pub: 3, limite: 21, heure: "10:00",
+      estimation: 1760000, caution: 30000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: 7, duree: "4 mois" },
+    { id: 220, ref: "10/ONEE-MOH/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "formation",
+      objet: "Formation continue des agents en hygiène, sécurité et environnement (HSE).",
+      acheteur: "Office national de l'énergie — direction régionale", ville: "Mohammedia", pub: 2, limite: 15, heure: "10:00",
+      estimation: 380000, caution: 6000, procedure: "Appel d'offres ouvert", dce: true, tpe: true, iso: "ISO 45001 appréciée", visite: null, duree: "6 mois" },
+    { id: 221, ref: "BC-11/DPS-ERR/2026", type: "bc", source: "portail", categorie: "fournitures", secteur: "medical",
+      objet: "Achat de réactifs et de consommables de laboratoire.",
+      acheteur: "Délégation provinciale de la santé", ville: "Errachidia", pub: 1, limite: 6, heure: "10:00",
+      estimation: 175000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: null, duree: "30 jours" },
+    { id: 222, ref: "03/RA-FES/2026", type: "ao", source: "etablissements", categorie: "travaux", secteur: "eau",
+      objet: "Construction d'un réservoir d'eau potable de 2 000 m³ et de conduites d'adduction.",
+      acheteur: "Régie autonome de distribution", ville: "Fès", pub: 5, limite: 26, heure: "10:00",
+      estimation: 6200000, caution: 95000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO 9001 demandée", visite: 11, duree: "14 mois" },
+    { id: 223, ref: "01/CU-NAD/2026", type: "ao", source: "collectivites", categorie: "services", secteur: "nettoyage",
+      objet: "Collecte des déchets ménagers et nettoiement des voies publiques.",
+      acheteur: "Commune urbaine de Nador", ville: "Nador", pub: 12, limite: 35, heure: "10:00",
+      estimation: 24500000, caution: 300000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO 14001 demandée", visite: 14, duree: "7 ans" },
+    { id: 224, ref: "BC-21/DRE-LAA/2026", type: "bc", source: "portail", categorie: "services", secteur: "informatique",
+      objet: "Maintenance du parc informatique et du réseau local.",
+      acheteur: "Direction régionale de l'équipement", ville: "Laâyoune", pub: 2, limite: 8, heure: "11:00",
+      estimation: 96000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: null, duree: "12 mois" },
+    { id: 225, ref: "17/AREF-TET/2026", type: "ao", source: "etablissements", categorie: "fournitures", secteur: "bureau",
+      objet: "Acquisition de mobilier de bureau et de mobilier scolaire (3 lots).",
+      acheteur: "Académie régionale d'éducation et de formation", ville: "Tétouan", pub: 3, limite: 19, heure: "10:00",
+      estimation: 2450000, caution: 40000, procedure: "Appel d'offres ouvert", dce: true, tpe: true, iso: null, visite: null, duree: "60 jours" },
+    { id: 226, ref: "05/CU-GLM/2026", type: "ao", source: "collectivites", categorie: "travaux", secteur: "btp",
+      objet: "Construction d'une salle couverte multisports.",
+      acheteur: "Commune urbaine de Guelmim", ville: "Guelmim", pub: 11, limite: 23, heure: "10:00",
+      estimation: 5150000, caution: 80000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: 7, duree: "12 mois" },
+    { id: 227, ref: "BC-06/CU-EJD/2026", type: "bc", source: "collectivites", categorie: "fournitures", secteur: "electricite",
+      objet: "Achat de matériel électrique pour l'entretien des bâtiments communaux.",
+      acheteur: "Commune urbaine d'El Jadida", ville: "El Jadida", pub: 0, limite: 7, heure: "10:00",
+      estimation: 110000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: null, duree: "20 jours" },
+    { id: 228, ref: "22/CU-MKH/2026", type: "ao", source: "collectivites", categorie: "services", secteur: "etudes",
+      objet: "Audit énergétique des bâtiments administratifs et plan d'efficacité énergétique.",
+      acheteur: "Commune urbaine de Marrakech", ville: "Marrakech", pub: 2, limite: 29, heure: "10:00",
+      estimation: 540000, caution: 10000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO 50001 appréciée", visite: 12, duree: "6 mois" },
+    { id: 229, ref: "14/OR-AGA/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "vehicules",
+      objet: "Location de véhicules pour le transport du personnel.",
+      acheteur: "Office régional — services généraux", ville: "Agadir", pub: 4, limite: 16, heure: "11:00",
+      estimation: 1600000, caution: 25000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: null, duree: "24 mois" },
+    { id: 230, ref: "BC-33/UNIV-RBT/2026", type: "bc", source: "etablissements", categorie: "services", secteur: "restauration",
+      objet: "Prestations de restauration pour une journée d'étude (300 participants).",
+      acheteur: "Université publique — présidence", ville: "Rabat", pub: 1, limite: 5, heure: "12:00",
+      estimation: 85000, caution: 0, procedure: "Bon de commande", dce: false, tpe: true, iso: null, visite: null, duree: "1 jour" },
+    { id: 231, ref: "03/LRA-RBT/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "etudes",
+      objet: "Étalonnage et vérification des équipements de mesure des laboratoires.",
       acheteur: "Laboratoire régional d'analyses et de contrôle", ville: "Rabat", pub: 0, limite: 21, heure: "10:00",
-      estimation: 186000, caution: 3500, procedure: "Appel d'offres ouvert", dce: true, tpe: true, visite: null, duree: "12 mois",
-      qualification: "Laboratoire d'étalonnage accrédité ISO/IEC 17025 couvrant les grandeurs demandées" },
-
-    { id: 104, ref: "21/CU-MKH/2026", type: "ao", source: "collectivites", domaine: "energie", normes: ["ISO 50001"],
-      objet: "Audit énergétique des bâtiments administratifs communaux et du réseau d'éclairage public, avec plan d'actions d'efficacité énergétique chiffré.",
-      acheteur: "Commune urbaine de Marrakech", ville: "Marrakech", pub: 2, limite: 30, heure: "10:00",
-      estimation: 540000, caution: 10000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: 12, duree: "6 mois",
-      qualification: "Auditeur énergétique qualifié, références d'audits de patrimoine public" },
-
-    { id: 105, ref: "09/DPE-MKN/2026", type: "ao", source: "portail", domaine: "expertise", normes: [],
-      objet: "Expertise technique et diagnostic structurel de bâtiments scolaires (relevés, sondages, note de calcul et recommandations de confortement).",
-      acheteur: "Direction provinciale de l'éducation nationale", ville: "Meknès", pub: 9, limite: 17, heure: "10:00",
-      estimation: 312000, caution: 6000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: 7, duree: "4 mois",
-      qualification: "Bureau d'études ou cabinet d'expertise en génie civil" },
-
-    { id: 106, ref: "15/UNIV-AG/2026", type: "ao", source: "etablissements", domaine: "accompagnement", normes: ["ISO 9001", "ISO 14001", "ISO 45001"],
-      objet: "Accompagnement à la mise en place d'un système de management intégré QSE (ISO 9001, ISO 14001, ISO 45001) jusqu'à la certification.",
-      acheteur: "Université publique — présidence", ville: "Agadir", pub: 1, limite: 28, heure: "11:00",
-      estimation: 690000, caution: 12000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: null, duree: "18 mois",
-      qualification: "Cabinet de conseil avec consultants certifiés Lead Auditor" },
-
-    { id: 107, ref: "04/ARN-RBT/2026", type: "ao", source: "etablissements", domaine: "audit", normes: ["ISO/IEC 27001"],
-      objet: "Audit de sécurité des systèmes d'information et accompagnement à la certification ISO/IEC 27001 (analyse de risques, déclaration d'applicabilité, audit à blanc).",
-      acheteur: "Agence nationale de régulation (établissement public)", ville: "Rabat", pub: 4, limite: 24, heure: "10:00",
-      estimation: 860000, caution: 15000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: null, duree: "10 mois",
-      qualification: "Auditeurs ISO/IEC 27001 Lead Auditor ; références dans le secteur public" },
-
-    { id: 108, ref: "33/PROV-TRD/2026", type: "ao", source: "portail", domaine: "essais", normes: ["ISO/IEC 17025"],
-      objet: "Mission de contrôle qualité et laboratoire pour les travaux d'aménagement de routes rurales : essais géotechniques, béton, enrobés et compactage.",
-      acheteur: "Province de Taroudant", ville: "Taroudant", pub: 2, limite: 14, heure: "12:00",
-      estimation: 395000, caution: 7000, procedure: "Appel d'offres ouvert simplifié", dce: true, tpe: true, visite: 6, duree: "Durée des travaux",
-      qualification: "Laboratoire agréé pour les essais de génie civil" },
-
-    { id: 109, ref: "18/CU-OUJ/2026", type: "ao", source: "collectivites", domaine: "hse", normes: ["ISO 14001"],
-      objet: "Audit environnemental et plan de suivi d'une décharge contrôlée intercommunale : lixiviats, biogaz, eaux souterraines.",
-      acheteur: "Commune urbaine d'Oujda", ville: "Oujda", pub: 11, limite: 22, heure: "10:00",
-      estimation: 284000, caution: 5000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: 10, duree: "8 mois",
-      qualification: "Bureau d'études environnement ; laboratoire d'analyses partenaire" },
-
-    { id: 110, ref: "BC-22/OFP-TNG/2026", type: "bc", source: "etablissements", domaine: "accompagnement", normes: ["ISO 19011", "ISO 9001"],
-      objet: "Formation et qualification de 20 auditeurs internes qualité selon ISO 19011 et ISO 9001 (3 jours + évaluation).",
-      acheteur: "Établissement public de formation professionnelle", ville: "Tanger", pub: 0, limite: 6, heure: "12:00",
-      estimation: 96000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, visite: null, duree: "1 mois",
-      qualification: "Organisme de formation ; formateur auditeur certifié" },
-
-    { id: 111, ref: "27/CHU-MKH/2026", type: "ao", source: "etablissements", domaine: "controle", normes: ["ISO/IEC 17020"],
-      objet: "Contrôle réglementaire périodique des équipements sous pression, des ascenseurs et des monte-charges du centre hospitalier.",
-      acheteur: "Centre hospitalier universitaire", ville: "Marrakech", pub: 6, limite: 11, heure: "10:00",
-      estimation: 228000, caution: 4500, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: 4, duree: "24 mois",
-      qualification: "Organisme d'inspection accrédité ISO/IEC 17020" },
-
-    { id: 112, ref: "06/AU-TET/2026", type: "ao", source: "etablissements", domaine: "expertise", normes: [],
-      objet: "Expertise immobilière et évaluation du patrimoine foncier et bâti (environ 140 biens) avec constitution d'une base de données.",
-      acheteur: "Agence urbaine", ville: "Tétouan", pub: 13, limite: 33, heure: "11:00",
-      estimation: 480000, caution: 9000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: null, duree: "6 mois",
-      qualification: "Experts évaluateurs immobiliers ; références d'évaluation de patrimoine public" },
-
-    { id: 113, ref: "11/AREF-BM/2026", type: "ao", source: "etablissements", domaine: "audit", normes: ["ISO 22000 / HACCP"],
-      objet: "Audit d'hygiène HACCP / ISO 22000 des cuisines et unités de restauration collective des internats de la région.",
-      acheteur: "Académie régionale d'éducation et de formation", ville: "Béni Mellal", pub: 1, limite: 16, heure: "10:00",
-      estimation: 174000, caution: 3000, procedure: "Appel d'offres ouvert simplifié", dce: true, tpe: true, visite: null, duree: "12 mois",
-      qualification: "Auditeurs sécurité des aliments qualifiés" },
-
-    { id: 114, ref: "02/RA-FES/2026", type: "ao", source: "etablissements", domaine: "metrologie", normes: ["ISO/IEC 17025"],
-      objet: "Étalonnage des analyseurs en ligne et des débitmètres des stations d'épuration et des réservoirs (programme annuel).",
-      acheteur: "Régie autonome de distribution", ville: "Fès", pub: 2, limite: 25, heure: "10:00",
-      estimation: 352000, caution: 6500, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: 9, duree: "12 mois",
-      qualification: "Accréditation ISO/IEC 17025 en débitmétrie et physico-chimie" },
-
-    { id: 115, ref: "RFP-2026-118", type: "prive", source: "prive", domaine: "energie", normes: ["ISO 50001"],
-      objet: "Audit énergétique d'une unité de production agroalimentaire (froid industriel, vapeur, air comprimé) et feuille de route ISO 50001.",
-      acheteur: "Industriel agroalimentaire (consultation privée)", ville: "Berrechid", pub: 0, limite: 15, heure: "17:00",
-      estimation: 210000, caution: 0, procedure: "Consultation privée", dce: true, tpe: true, visite: 5, duree: "3 mois",
-      qualification: "Auditeur énergéticien ; expérience industrielle" },
-
-    { id: 116, ref: "RFP-2026-121", type: "prive", source: "prive", domaine: "audit", normes: ["ISO 14001", "ISO 45001"],
-      objet: "Audits de surveillance ISO 14001 et ISO 45001 d'une plateforme logistique (2 sites, 650 salariés).",
-      acheteur: "Opérateur logistique (consultation privée)", ville: "Tanger", pub: 4, limite: 12, heure: "17:00",
-      estimation: 145000, caution: 0, procedure: "Consultation privée", dce: false, tpe: true, visite: null, duree: "12 mois",
-      qualification: "Organisme de certification accrédité" },
-
-    { id: 117, ref: "BC-41/MUT-CS/2026", type: "bc", source: "etablissements", domaine: "expertise", normes: [],
-      objet: "Expertise après sinistre (dégâts des eaux) des locaux administratifs et chiffrage contradictoire des réparations.",
-      acheteur: "Mutuelle publique", ville: "Casablanca", pub: 1, limite: 5, heure: "11:00",
-      estimation: 48000, caution: 0, procedure: "Bon de commande", dce: false, tpe: true, visite: 2, duree: "1 mois",
-      qualification: "Expert technique bâtiment" },
-
-    { id: 118, ref: "BC-09/CR-EJD/2026", type: "bc", source: "collectivites", domaine: "metrologie", normes: [],
-      objet: "Vérification périodique et étalonnage des instruments de pesage (bascules et pont-bascule) du marché de gros.",
-      acheteur: "Commune d'El Jadida", ville: "El Jadida", pub: 2, limite: 8, heure: "10:00",
-      estimation: 36000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, visite: null, duree: "15 jours",
-      qualification: "Prestataire en métrologie légale / pesage" },
-
-    { id: 119, ref: "14/DS-GLM/2026", type: "ao", source: "portail", domaine: "controle", normes: [],
-      objet: "Mission de contrôle technique (bureau de contrôle) des travaux de construction d'un centre de santé de proximité.",
-      acheteur: "Délégation provinciale de la santé", ville: "Guelmim", pub: 10, limite: 20, heure: "10:00",
-      estimation: 166000, caution: 3000, procedure: "Appel d'offres ouvert simplifié", dce: true, tpe: true, visite: 8, duree: "Durée des travaux",
-      qualification: "Bureau de contrôle agréé" },
-
-    { id: 120, ref: "08/CU-ERR/2026", type: "ao", source: "collectivites", domaine: "essais", normes: ["ISO/IEC 17025"],
-      objet: "Analyses de la qualité de l'eau potable et des eaux usées : prélèvements mensuels et essais en laboratoire accrédité.",
-      acheteur: "Commune urbaine d'Errachidia", ville: "Errachidia", pub: 3, limite: 18, heure: "11:00",
-      estimation: 198000, caution: 4000, procedure: "Appel d'offres ouvert", dce: true, tpe: true, visite: null, duree: "12 mois",
-      qualification: "Laboratoire accrédité ISO/IEC 17025 pour les paramètres demandés" },
-
-    { id: 121, ref: "RFP-2026-125", type: "prive", source: "prive", domaine: "hse", normes: ["ISO 45001"],
-      objet: "Audit de conformité réglementaire HSE et évaluation des risques professionnels (document unique) d'un site industriel.",
-      acheteur: "Groupe industriel (consultation privée)", ville: "Safi", pub: 2, limite: 13, heure: "17:00",
-      estimation: 120000, caution: 0, procedure: "Consultation privée", dce: true, tpe: true, visite: 4, duree: "2 mois",
-      qualification: "Ingénieur HSE ; auditeur ISO 45001" },
-
-    { id: 122, ref: "05/CHR-LAA/2026", type: "ao", source: "etablissements", domaine: "audit", normes: ["ISO 15189"],
-      objet: "Audit de conformité ISO 15189 du laboratoire de biologie médicale et accompagnement à l'accréditation.",
-      acheteur: "Centre hospitalier régional", ville: "Laâyoune", pub: 12, limite: 27, heure: "10:00",
-      estimation: 255000, caution: 5000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: null, duree: "9 mois",
-      qualification: "Experts en biologie médicale qualifiés ISO 15189" },
-
-    { id: 123, ref: "10/EP-RBT/2026", type: "ao", source: "etablissements", domaine: "accompagnement", normes: ["ISO 37001"],
-      objet: "Accompagnement à la mise en place d'un système de management anti-corruption ISO 37001 et formation des référents.",
-      acheteur: "Établissement public à caractère administratif", ville: "Rabat", pub: 14, limite: 23, heure: "10:00",
-      estimation: 384000, caution: 7000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: null, duree: "12 mois",
-      qualification: "Consultants certifiés ISO 37001" },
-
-    { id: 124, ref: "BC-17/CHR-DKH/2026", type: "bc", source: "etablissements", domaine: "expertise", normes: [],
-      objet: "Expertise technique contradictoire d'équipements biomédicaux défectueux (imagerie et stérilisation).",
-      acheteur: "Centre hospitalier régional", ville: "Dakhla", pub: 3, limite: 9, heure: "10:00",
-      estimation: 72000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, visite: null, duree: "1 mois",
-      qualification: "Expert biomédical indépendant" },
-
-    { id: 125, ref: "BC-31/DS-STT/2026", type: "bc", source: "portail", domaine: "metrologie", normes: ["ISO/IEC 17025"],
-      objet: "Étalonnage des thermomètres et enregistreurs de température de la chaîne du froid (vaccins et produits sensibles).",
-      acheteur: "Délégation provinciale de la santé", ville: "Settat", pub: 0, limite: 7, heure: "11:00",
-      estimation: 54000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, visite: null, duree: "1 mois",
-      qualification: "Laboratoire d'étalonnage en température accrédité" },
-
-    { id: 126, ref: "BC-12/CU-KEN/2026", type: "bc", source: "collectivites", domaine: "controle", normes: [],
-      objet: "Contrôle périodique des extincteurs, robinets d'incendie armés et systèmes de détection incendie des bâtiments communaux.",
-      acheteur: "Commune urbaine de Kénitra", ville: "Kénitra", pub: 1, limite: 6, heure: "10:00",
-      estimation: 64000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, visite: 3, duree: "1 mois",
-      qualification: "Organisme de contrôle sécurité incendie" },
-
-    { id: 127, ref: "BC-08/IFP-CS/2026", type: "bc", source: "etablissements", domaine: "audit", normes: ["ISO 9001"],
-      objet: "Audit à blanc ISO 9001:2015 avant audit de certification (2 auditeurs, 3 jours) et rapport d'écarts.",
-      acheteur: "Institut public de formation", ville: "Casablanca", pub: 0, limite: 4, heure: "12:00",
-      estimation: 42000, caution: 0, procedure: "Bon de commande", dce: false, tpe: true, visite: null, duree: "15 jours",
-      qualification: "Auditeurs ISO 9001 Lead Auditor" },
-
-    { id: 128, ref: "BC-26/PR-MOH/2026", type: "bc", source: "portail", domaine: "hse", normes: ["ISO 45001"],
-      objet: "Mesures d'ambiance sur les lieux de travail : bruit, éclairement, qualité de l'air intérieur et ambiances thermiques.",
-      acheteur: "Préfecture — services techniques", ville: "Mohammedia", pub: 2, limite: 10, heure: "10:00",
-      estimation: 58000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, visite: null, duree: "1 mois",
-      qualification: "Matériel de mesure étalonné ; intervenant HSE qualifié" },
-
-    { id: 129, ref: "19/CU-AGA/2026", type: "ao", source: "collectivites", domaine: "hse", normes: [],
-      objet: "Assistance technique pour la mise en conformité sécurité incendie des établissements recevant du public communaux (diagnostic et suivi).",
-      acheteur: "Commune urbaine d'Agadir", ville: "Agadir", pub: 11, limite: 29, heure: "10:00",
-      estimation: 336000, caution: 6000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: 12, duree: "12 mois",
-      qualification: "Bureau de contrôle / ingénieur sécurité incendie" },
-
-    { id: 130, ref: "AMI-2026-07", type: "ao", source: "bailleurs", domaine: "expertise", normes: [],
-      objet: "Évaluation à mi-parcours d'un programme d'appui à la qualité et à la compétitivité des PME (appel à manifestation d'intérêt).",
-      acheteur: "Programme de coopération internationale", ville: "Rabat", pub: 9, limite: 34, heure: "16:00",
-      estimation: 950000, caution: 0, procedure: "Appel à manifestation d'intérêt", dce: true, tpe: false, visite: null, duree: "5 mois",
-      qualification: "Cabinet d'évaluation ; expert qualité / infrastructure qualité" },
-
-    { id: 131, ref: "RFP-2026-130", type: "prive", source: "prive", domaine: "audit", normes: ["ISO 9001"],
-      objet: "Audits fournisseurs seconde partie selon le référentiel du donneur d'ordres — 15 sites de sous-traitants automobiles.",
-      acheteur: "Équipementier automobile (consultation privée)", ville: "Casablanca", pub: 1, limite: 20, heure: "17:00",
-      estimation: 280000, caution: 0, procedure: "Consultation privée", dce: true, tpe: false, visite: null, duree: "6 mois",
-      qualification: "Auditeurs process / qualité automobile" },
-
-    { id: 132, ref: "16/AB-BM/2026", type: "ao", source: "etablissements", domaine: "energie", normes: ["ISO 50001"],
-      objet: "Diagnostic et audit énergétique des stations de pompage d'irrigation avec mesures sur site et recommandations chiffrées.",
-      acheteur: "Office régional de mise en valeur agricole", ville: "Béni Mellal", pub: 8, limite: 19, heure: "10:00",
-      estimation: 415000, caution: 8000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: 9, duree: "6 mois",
-      qualification: "Auditeur énergétique ; expérience pompage / hydraulique" },
-
-    { id: 133, ref: "BC-44/RG-KEN/2026", type: "bc", source: "etablissements", domaine: "metrologie", normes: ["ISO/IEC 17025"],
-      objet: "Étalonnage de manomètres, transmetteurs et capteurs de pression du réseau de distribution (lot de 60 instruments).",
-      acheteur: "Régie de distribution", ville: "Kénitra", pub: 4, limite: 9, heure: "10:00",
-      estimation: 68000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, visite: null, duree: "1 mois",
-      qualification: "Laboratoire d'étalonnage accrédité en pression" },
-
-    { id: 134, ref: "23/SP-MOH/2026", type: "ao", source: "etablissements", domaine: "controle", normes: ["ISO/IEC 17020"],
-      objet: "Inspection et contrôle non destructif (CND) des réservoirs de stockage et des tuyauteries : ultrasons, magnétoscopie, épaisseurs.",
-      acheteur: "Société publique de stockage", ville: "Mohammedia", pub: 10, limite: 24, heure: "10:00",
-      estimation: 735000, caution: 14000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: 10, duree: "12 mois",
-      qualification: "Organisme d'inspection accrédité ISO/IEC 17020 ; opérateurs CND certifiés" },
-
-    { id: 135, ref: "BC-15/OFP-TNG/2026", type: "bc", source: "etablissements", domaine: "accompagnement", normes: ["ISO 45001"],
-      objet: "Sessions de sensibilisation ISO 45001 et culture sécurité pour 120 collaborateurs (6 sessions).",
-      acheteur: "Établissement public de formation professionnelle", ville: "Tanger", pub: 5, limite: 12, heure: "12:00",
-      estimation: 45000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, visite: null, duree: "2 mois",
-      qualification: "Formateur HSE qualifié" },
-
-    { id: 136, ref: "25/CU-RBT/2026", type: "ao", source: "collectivites", domaine: "audit", normes: ["ISO 9001"],
-      objet: "Accompagnement et audit de certification ISO 9001 des services d'accueil, d'état civil et de légalisation des arrondissements.",
-      acheteur: "Commune urbaine de Rabat", ville: "Rabat", pub: 2, limite: 31, heure: "10:00",
-      estimation: 520000, caution: 10000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, visite: null, duree: "15 mois",
-      qualification: "Cabinet de conseil + organisme certificateur (groupement possible)" }
+      estimation: 186000, caution: 3500, procedure: "Appel d'offres ouvert", dce: true, tpe: true, iso: "ISO/IEC 17025 demandée", visite: null, duree: "12 mois" },
+    { id: 232, ref: "09/CU-SAL/2026", type: "ao", source: "collectivites", categorie: "travaux", secteur: "espaces",
+      objet: "Aménagement paysager et réseau d'arrosage d'un parc urbain.",
+      acheteur: "Commune urbaine de Salé", ville: "Salé", pub: 3, limite: 20, heure: "10:00",
+      estimation: 3250000, caution: 50000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: 6, duree: "8 mois" },
+    { id: 233, ref: "BC-05/CU-LAR/2026", type: "bc", source: "collectivites", categorie: "fournitures", secteur: "bureau",
+      objet: "Impression de supports de communication et de registres administratifs.",
+      acheteur: "Commune urbaine de Larache", ville: "Larache", pub: 2, limite: 6, heure: "10:00",
+      estimation: 64000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: null, duree: "15 jours" },
+    { id: 234, ref: "04/GC-HOC/2026", type: "ao", source: "collectivites", categorie: "fournitures", secteur: "vehicules",
+      objet: "Acquisition de deux camions-bennes pour la collecte des déchets.",
+      acheteur: "Groupement de communes", ville: "Al Hoceïma", pub: 8, limite: 24, heure: "10:00",
+      estimation: 2700000, caution: 40000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: null, duree: "120 jours" },
+    { id: 235, ref: "06/ANR-RBT/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "informatique",
+      objet: "Audit de sécurité des systèmes d'information et accompagnement à la certification ISO/IEC 27001.",
+      acheteur: "Agence nationale (établissement public)", ville: "Rabat", pub: 4, limite: 24, heure: "10:00",
+      estimation: 860000, caution: 15000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "ISO/IEC 27001", visite: null, duree: "10 mois" },
+    { id: 236, ref: "BC-18/PREF-MOH/2026", type: "bc", source: "portail", categorie: "services", secteur: "nettoyage",
+      objet: "Désinsectisation et dératisation des bâtiments administratifs.",
+      acheteur: "Préfecture — services techniques", ville: "Mohammedia", pub: 1, limite: 6, heure: "10:00",
+      estimation: 72000, caution: 0, procedure: "Bon de commande", dce: true, tpe: true, iso: null, visite: null, duree: "12 mois" },
+    { id: 237, ref: "07/UNIV-MKN/2026", type: "ao", source: "etablissements", categorie: "travaux", secteur: "electricite",
+      objet: "Installation d'une centrale solaire photovoltaïque en toiture (250 kWc).",
+      acheteur: "Université publique — présidence", ville: "Meknès", pub: 3, limite: 27, heure: "10:00",
+      estimation: 3900000, caution: 60000, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: null, visite: 9, duree: "6 mois" },
+    { id: 238, ref: "27/CHU-MKH/2026", type: "ao", source: "etablissements", categorie: "services", secteur: "etudes",
+      objet: "Contrôle réglementaire des équipements sous pression et des ascenseurs du centre hospitalier.",
+      acheteur: "Centre hospitalier universitaire", ville: "Marrakech", pub: 13, limite: 11, heure: "10:00",
+      estimation: 228000, caution: 4500, procedure: "Appel d'offres ouvert", dce: true, tpe: false, iso: "Accréditation ISO/IEC 17020", visite: 4, duree: "24 mois" }
   ];
+  marches.forEach((m) => { m.region = regionOf[m.ville] || ""; });
 
-  opportunites.forEach(o => { o.region = regionOf[o.ville] || ""; });
-
-  // ---- Pièces à fournir par domaine (lecture du DCE, liste indicative) ----
+  // ---- Pièces à préparer (liste indicative par catégorie) ----
   const piecesTechniques = {
-    audit: [
-      ["Note méthodologique", "Plan d'audit, échantillonnage des sites, durée en jours-auditeur"],
-      ["Certificat d'accréditation", "ISO/IEC 17021-1 avec un périmètre couvrant les secteurs concernés"],
-      ["CV des auditeurs", "Qualification ISO 19011, certificats Lead Auditor"],
-      ["Références de missions similaires", "Attestations de bonne exécution"]
+    travaux: [
+      ["Certificat de qualification et de classification", "Lorsque le règlement de consultation l'exige pour le secteur concerné"],
+      ["Attestations de références", "Travaux similaires réalisés, délivrées par les maîtres d'ouvrage"],
+      ["Moyens humains et matériels", "Encadrement, personnel clé, matériel affecté au chantier"],
+      ["Méthodologie et planning d'exécution", "Organisation du chantier, phasage, délais"]
     ],
-    controle: [
-      ["Agrément ou accréditation", "ISO/IEC 17020 pour les inspections demandées"],
-      ["Liste des inspecteurs", "Habilitations et qualifications"],
-      ["Planning d'intervention", "Par site et par type d'équipement"],
-      ["Modèles de rapports de contrôle", "Format des rapports et délais de remise"]
+    services: [
+      ["Note méthodologique", "Démarche, organisation, livrables, planning"],
+      ["CV de l'équipe proposée", "Qualifications et expériences du personnel clé"],
+      ["Références de prestations similaires", "Attestations de bonne exécution"],
+      ["Certificats exigés", "Certification ISO ou accréditation si demandée par l'avis"]
     ],
-    expertise: [
-      ["Note méthodologique d'expertise", "Démarche, investigations, livrables"],
-      ["CV et qualifications de l'expert", "Diplômes, inscriptions professionnelles le cas échéant"],
-      ["Références d'expertises similaires", "Attestations ou rapports anonymisés"],
-      ["Déclaration d'indépendance", "Absence de conflit d'intérêts"]
-    ],
-    metrologie: [
-      ["Certificat d'accréditation", "ISO/IEC 17025 avec portée détaillée par grandeur"],
-      ["Liste des étalons de référence", "Traçabilité métrologique et certificats en cours de validité"],
-      ["Incertitudes de mesure", "Proposées par type d'instrument"],
-      ["Modèle de certificat d'étalonnage", "Contenu et délais de remise"]
-    ],
-    essais: [
-      ["Accréditation du laboratoire", "ISO/IEC 17025 couvrant les essais demandés"],
-      ["Moyens matériels", "Liste du matériel d'essai et de prélèvement"],
-      ["Protocole de prélèvement", "Conservation et transport des échantillons"],
-      ["Délais de remise des rapports d'essai", "Engagement par type d'essai"]
-    ],
-    hse: [
-      ["Note méthodologique", "Évaluation des risques et grille d'audit réglementaire"],
-      ["CV des intervenants HSE", "Ingénieur sécurité, hygiéniste, environnementaliste"],
-      ["Matériel de mesure", "Sonomètre, luxmètre… et certificats d'étalonnage"],
-      ["Références de missions similaires", "Attestations de bonne exécution"]
-    ],
-    energie: [
-      ["Méthodologie d'audit", "Conforme ISO 50002 / démarche ISO 50001"],
-      ["Équipements de mesure", "Analyseurs de réseau, enregistreurs, caméra thermique"],
-      ["CV de l'auditeur énergéticien", "Qualifications et expériences"],
-      ["Exemple de rapport d'audit", "Plan d'actions chiffré, temps de retour"]
-    ],
-    accompagnement: [
-      ["Note méthodologique et planning", "Phasage jusqu'à la certification"],
-      ["CV des consultants et formateurs", "Certifications Lead Auditor / Lead Implementer"],
-      ["Programme de formation", "Contenus, supports, modalités d'évaluation"],
-      ["Références d'accompagnements", "Organismes accompagnés jusqu'à la certification"]
+    fournitures: [
+      ["Fiches techniques et prospectus", "Conformité aux spécifications du cahier des charges"],
+      ["Certificats de conformité", "Marquages, certifications produits ou fabricant si demandés"],
+      ["Garantie et service après-vente", "Durée, conditions, implantation du SAV"],
+      ["Délai de livraison", "Engagement sur le planning de livraison et d'installation"]
     ]
   };
 
-  // ---- Annonces de partenariat (exemples) ----
-  const annonces = [
-    { id: 1, sens: "propose", nature: "sous-traitance", domaine: "audit", region: "Casablanca-Settat", pub: 1,
-      titre: "Auditeur tierce partie qualifié ISO 9001 / ISO 14001 disponible pour missions de certification",
-      texte: "Auditeur indépendant, 12 ans d'expérience en audit de systèmes de management (industrie, services, secteur public). Disponible pour renforcer les équipes d'organismes de certification sur des audits initiaux, de surveillance et de renouvellement.",
-      profil: ["Auditeur indépendant", "Lead Auditor ISO 9001 & ISO 14001", "Français, arabe, anglais"] },
-    { id: 2, sens: "cherche", nature: "partenariat", domaine: "essais", region: "Souss-Massa", pub: 2,
-      titre: "Bureau de contrôle cherche laboratoire accrédité ISO/IEC 17025 pour groupement (essais béton et géotechnique)",
-      texte: "Dans le cadre d'appels d'offres de contrôle qualité de travaux routiers dans la région, nous recherchons un laboratoire accrédité pour constituer un groupement. Répartition des prestations et du chiffre d'affaires à définir ensemble.",
-      profil: ["Bureau de contrôle", "Région Souss-Massa", "Groupement conjoint"] },
-    { id: 3, sens: "cherche", nature: "sous-traitance", domaine: "audit", region: "Tout le Maroc", pub: 3,
-      titre: "Organisme de certification recherche auditeurs ISO 22000 / HACCP pour audits agroalimentaires",
-      texte: "Nous recherchons des auditeurs qualifiés en sécurité des aliments pour des missions ponctuelles sur l'ensemble du territoire. Qualification et expérience sectorielle exigées ; rémunération à la journée d'audit.",
-      profil: ["Organisme de certification", "Missions ponctuelles", "Tout le Maroc"] },
-    { id: 4, sens: "propose", nature: "partenariat", domaine: "metrologie", region: "Rabat-Salé-Kénitra", pub: 4,
-      titre: "Laboratoire d'étalonnage accrédité (température, pression, masse) ouvert aux groupements",
-      texte: "Laboratoire accrédité ISO/IEC 17025 proposant de s'associer à des bureaux de contrôle et cabinets d'audit pour répondre à des marchés intégrant un volet métrologique. Interventions sur site possibles.",
-      profil: ["Laboratoire d'étalonnage", "Température · pression · masse", "Interventions sur site"] },
-    { id: 5, sens: "cherche", nature: "mission", domaine: "expertise", region: "Tanger-Tétouan-Al Hoceïma", pub: 5,
-      titre: "Recherche expert en évaluation immobilière pour une mission d'expertise de patrimoine public",
-      texte: "Cabinet attributaire recherche un expert évaluateur pour renforcer l'équipe sur une mission de 6 mois (évaluation d'environ 140 biens). Expérience des évaluations de patrimoine public souhaitée.",
-      profil: ["Cabinet d'expertise", "Mission de 6 mois", "Nord du Maroc"] },
-    { id: 6, sens: "propose", nature: "sous-traitance", domaine: "hse", region: "Marrakech-Safi", pub: 6,
-      titre: "Consultant HSE : évaluation des risques, audits réglementaires et mesures d'ambiance",
-      texte: "Ingénieur HSE indépendant proposant ses services en sous-traitance : document unique, audits de conformité réglementaire, mesures de bruit et d'éclairement avec matériel étalonné.",
-      profil: ["Consultant indépendant", "Auditeur ISO 45001", "Matériel de mesure étalonné"] },
-    { id: 7, sens: "cherche", nature: "partenariat", domaine: "energie", region: "Fès-Meknès", pub: 8,
-      titre: "Cabinet d'audit énergétique cherche bureau d'études fluides pour un appel d'offres ISO 50001",
-      texte: "Nous préparons une réponse à un appel d'offres d'audit énergétique de bâtiments publics et recherchons un bureau d'études fluides (CVC, éclairage) pour compléter nos références.",
-      profil: ["Cabinet d'audit énergétique", "Groupement", "Région Fès-Meknès"] },
-    { id: 8, sens: "propose", nature: "mission", domaine: "audit", region: "Rabat-Salé-Kénitra", pub: 9,
-      titre: "Auditrice ISO/IEC 27001 Lead Auditor — pré-audits et accompagnement à la certification",
-      texte: "Experte en sécurité de l'information disponible pour des missions de pré-audit, d'analyse de risques et d'accompagnement à la certification ISO/IEC 27001, en direct ou en sous-traitance.",
-      profil: ["Experte indépendante", "Lead Auditor ISO/IEC 27001", "Secteur public et finance"] }
+  // ---- Modules des outils qualité informatisés ----
+  const modules = [
+    { id: "docs", icon: "file", titre: "Gestion documentaire", court: "Procédures, versions, approbations",
+      kpis: [["Documents en vigueur", "248"], ["À réviser", "12", "warn"], ["Lus et approuvés", "96 %", "ok"]],
+      cols: ["Document", "Processus", "État"],
+      rows: [["PR-QUA-01 Maîtrise des documents", "Qualité", "Approuvé"], ["IT-PRO-07 Contrôle à réception", "Production", "En révision"], ["PR-RH-03 Gestion des compétences", "RH", "Approuvé"]] },
+    { id: "audits", icon: "check", titre: "Audits & inspections", court: "Planning, check-lists, rapports",
+      kpis: [["Audits planifiés", "18"], ["Réalisés", "11", "ok"], ["Constats ouverts", "7", "warn"]],
+      cols: ["Audit", "Date", "État"],
+      rows: [["Audit interne — Achats", "Semaine 2", "Planifié"], ["Audit fournisseur — Emballages", "Semaine 3", "Planifié"], ["Audit interne — Production", "Réalisé", "Rapport émis"]] },
+    { id: "nc", icon: "alert", titre: "Non-conformités & actions", court: "Analyse des causes, actions correctives",
+      kpis: [["NC ouvertes", "9", "warn"], ["Actions en retard", "2", "warn"], ["Efficacité vérifiée", "88 %", "ok"]],
+      cols: ["Non-conformité", "Pilote", "Échéance"],
+      rows: [["Écart de dimension lot 2411", "Production", "J+5"], ["Retard de livraison fournisseur", "Achats", "J+12"], ["Réclamation client — étiquetage", "Qualité", "J+3"]] },
+    { id: "kpi", icon: "chart", titre: "Indicateurs & tableaux de bord", court: "Objectifs, tendances, revue de direction",
+      kpis: [["Satisfaction client", "4,3 / 5", "ok"], ["Taux de service", "97 %", "ok"], ["Coût de non-qualité", "-18 %", "ok"]],
+      bars: [38, 52, 47, 61, 58, 72, 69, 80] },
+    { id: "metrologie", icon: "gauge", titre: "Équipements & étalonnage", court: "Échéances, certificats, alertes",
+      kpis: [["Équipements suivis", "164"], ["Étalonnages à venir", "9", "warn"], ["À jour", "95 %", "ok"]],
+      cols: ["Équipement", "Prochain étalonnage", "État"],
+      rows: [["Balance BAL-012", "Dans 8 jours", "À planifier"], ["Manomètre MAN-031", "Dans 21 jours", "Commandé"], ["Thermomètre TH-007", "Dans 64 jours", "Conforme"]] },
+    { id: "risques", icon: "shield", titre: "Risques, réclamations & fournisseurs", court: "Évaluation, suivi, plans d'action",
+      kpis: [["Risques majeurs", "4", "warn"], ["Réclamations du mois", "6"], ["Fournisseurs évalués", "42", "ok"]],
+      cols: ["Élément", "Type", "Niveau"],
+      rows: [["Dépendance fournisseur unique", "Risque", "Élevé"], ["Réclamation — délai de livraison", "Réclamation", "Moyen"], ["Fournisseur matières premières", "Évaluation", "A"]] }
+  ];
+
+  // ---- Référentiels accompagnés ----
+  const normes = [
+    ["ISO 9001", "Management de la qualité"],
+    ["ISO 14001", "Management environnemental"],
+    ["ISO 45001", "Santé et sécurité au travail"],
+    ["ISO 22000", "Sécurité des aliments (HACCP)"],
+    ["ISO/IEC 17025", "Compétence des laboratoires"],
+    ["ISO/IEC 27001", "Sécurité de l'information"],
+    ["ISO 50001", "Management de l'énergie"],
+    ["ISO 13485", "Dispositifs médicaux"],
+    ["ISO 37001", "Management anti-corruption"]
   ];
 
   // ---- Guides ----
   const guides = [
-    { slug: "repondre-appel-offres-audit", cat: "Guide", minutes: 7, art: "doc",
-      titre: "Répondre à un appel d'offres d'audit qualité : la méthode complète",
-      extrait: "De la lecture du règlement de consultation au dépôt de l'offre : les étapes à suivre pour une réponse conforme et compétitive.",
+    { slug: "repondre-appel-offres-maroc", cat: "Appels d'offres", minutes: 7, art: "doc",
+      titre: "Répondre à un appel d'offres public au Maroc : la méthode pas à pas",
+      extrait: "De la lecture du règlement de consultation au dépôt de l'offre : les étapes pour une réponse conforme et compétitive.",
       sections: [
-        { h: "1. Qualifier l'opportunité avant de s'engager", p: [
-          "Avant d'ouvrir le dossier, vérifiez trois points : le périmètre (sites, effectifs, référentiels), les qualifications exigées (accréditation, agrément, profils d'auditeurs) et le calendrier (date limite, visite des lieux, durée d'exécution).",
-          "Un marché d'audit mal qualifié coûte cher : le temps passé à monter l'offre et, surtout, le risque d'élimination pour une pièce manquante." ] },
+        { h: "1. Qualifier le marché avant de s'engager", p: [
+          "Avant d'ouvrir le dossier, vérifiez trois points : votre capacité à exécuter (moyens, références, trésorerie), les conditions d'admission (qualifications, certifications, chiffre d'affaires) et le calendrier (date limite, visite des lieux, délai d'exécution).",
+          "Une décision « go / no-go » rapide évite de mobiliser une équipe sur un marché que vous ne pouvez pas gagner." ] },
         { h: "2. Lire le DCE dans le bon ordre", p: [
-          "Commencez par le règlement de consultation (RC) : il fixe la liste des pièces, les critères d'admissibilité et la méthode d'évaluation des offres. Poursuivez avec le cahier des prescriptions spéciales (CPS) pour comprendre le contenu de la mission, puis le bordereau des prix.",
-          "Notez dès cette étape chaque pièce demandée et le dossier dans lequel elle doit être placée (administratif, technique, financier)." ],
-          list: ["Règlement de consultation : pièces et critères", "CPS : périmètre, livrables, pénalités", "Bordereau des prix : unités (jours-auditeur, forfaits, sites)"] },
-        { h: "3. Construire une offre technique convaincante", p: [
-          "Pour une mission d'audit, l'acheteur attend une méthodologie claire : plan d'audit, échantillonnage, répartition des jours-auditeur, compétences sectorielles de l'équipe et format des rapports.",
-          "Reliez chaque élément de votre note méthodologique aux exigences du CPS : c'est ce qui facilite la notation par la commission." ] },
+          "Commencez par le règlement de consultation : il fixe la liste des pièces, les critères d'admissibilité et la méthode d'évaluation des offres. Poursuivez avec le cahier des prescriptions spéciales pour comprendre la prestation, puis le bordereau des prix." ],
+          list: ["Règlement de consultation : pièces exigées et critères", "Cahier des prescriptions spéciales : périmètre, délais, pénalités", "Bordereau des prix : unités, quantités, cohérence du détail estimatif"] },
+        { h: "3. Monter les trois dossiers", p: [
+          "Le dossier administratif prouve que vous pouvez soumissionner, le dossier technique que vous savez faire, l'offre financière que votre prix est juste. Chaque pièce doit être placée dans le bon dossier et signée par une personne habilitée." ] },
         { h: "4. Sécuriser le dépôt", p: [
-          "Préparez la caution provisoire suffisamment tôt, contrôlez les signatures et les pouvoirs du signataire, et déposez sans attendre les dernières heures : les incidents de connexion ou de signature électronique sont fréquents à l'approche de la date limite." ],
-          callout: "Astuce : sur QualiMarchés, la lecture du DCE génère une liste de pièces à cocher pour chaque opportunité suivie." }
+          "Préparez la caution provisoire à l'avance, contrôlez signatures et pouvoirs, et déposez sans attendre les dernières heures : les incidents de connexion ou de signature électronique sont fréquents à l'approche de la date limite." ],
+          callout: "Notre équipe peut prendre en charge tout ou partie de ces étapes : analyse du DCE, montage des dossiers, relecture et dépôt." }
       ] },
-    { slug: "accreditations-iso-17020-17025", cat: "Référentiels", minutes: 5, art: "seal",
-      titre: "ISO/IEC 17020, 17021-1, 17025 : quelle accréditation pour quelle mission ?",
-      extrait: "Inspection, certification, essais et étalonnage : comprendre ce que les acheteurs exigent et pourquoi.",
+    { slug: "certification-iso-marches-publics", cat: "Qualité", minutes: 5, art: "seal",
+      titre: "Certification ISO 9001 : un atout pour remporter des marchés publics",
+      extrait: "De plus en plus d'avis demandent ou valorisent une certification. Ce qu'elle change pour votre dossier, et comment l'obtenir.",
       sections: [
-        { h: "Trois normes, trois métiers", p: [
-          "Les acheteurs exigent de plus en plus une preuve de compétence reconnue. Chaque norme d'accréditation correspond à un type d'organisme d'évaluation de la conformité :" ],
-          list: ["ISO/IEC 17020 : organismes d'inspection (contrôle réglementaire, CND, inspection d'équipements)", "ISO/IEC 17021-1 : organismes qui certifient des systèmes de management (ISO 9001, 14001, 45001…)", "ISO/IEC 17025 : laboratoires d'essais et d'étalonnage"] },
-        { h: "Vérifier la portée, pas seulement le certificat", p: [
-          "Une accréditation est toujours associée à une portée : grandeurs mesurées, méthodes d'essai, secteurs d'activité. Un laboratoire accrédité en température ne l'est pas forcément en pression. Joignez la portée détaillée et surlignez les lignes qui correspondent au marché." ] },
-        { h: "Au Maroc", p: [
-          "L'accréditation est délivrée au Maroc par le Service Marocain d'Accréditation (SEMAC). Les accréditations délivrées par des organismes étrangers signataires des accords de reconnaissance internationaux peuvent aussi être acceptées : vérifiez ce que prévoit le règlement de consultation." ] },
-        { h: "Et ISO 19011 ?", p: [
-          "ISO 19011 n'est pas une norme d'accréditation : ce sont les lignes directrices pour l'audit des systèmes de management. Elle sert souvent de référence pour qualifier les auditeurs internes ou pour les missions de formation." ] }
+        { h: "Pourquoi les acheteurs regardent votre système qualité", p: [
+          "Un acheteur public cherche un titulaire fiable : respect des délais, maîtrise des processus, traçabilité. Une certification ISO 9001 délivrée par un organisme accrédité en apporte une preuve reconnue.",
+          "Selon les marchés, elle peut être exigée comme condition d'admission ou valorisée dans l'évaluation de l'offre technique. Certains secteurs demandent d'autres référentiels : ISO 14001 (environnement), ISO 45001 (santé-sécurité), ISO 22000 (sécurité des aliments), ISO/IEC 27001 (sécurité de l'information)." ] },
+        { h: "Les grandes étapes d'une certification", p: [], list: [
+          "Diagnostic de l'existant par rapport aux exigences de la norme",
+          "Plan d'action : processus, documentation, indicateurs",
+          "Mise en œuvre et sensibilisation des équipes",
+          "Audit interne et revue de direction",
+          "Audit de certification par un organisme certificateur accrédité" ] },
+        { h: "Combien de temps faut-il ?", p: [
+          "Cela dépend de la taille de l'entreprise et de son point de départ. Un diagnostic initial permet d'établir un planning réaliste et d'anticiper les appels d'offres visés." ],
+          callout: "Le cabinet accompagne la démarche ; la certification elle-même est délivrée par un organisme certificateur indépendant." }
       ] },
-    { slug: "caution-provisoire-pieces-administratives", cat: "Conseils pratiques", minutes: 4, art: "shield",
+    { slug: "caution-provisoire-dossier-administratif", cat: "Conseils pratiques", minutes: 4, art: "shield",
       titre: "Caution provisoire et dossier administratif : éviter l'élimination",
-      extrait: "Les écarts administratifs restent la première cause d'élimination. Les points à contrôler avant chaque dépôt.",
+      extrait: "Les écarts administratifs restent une cause fréquente d'élimination. Les points à contrôler avant chaque dépôt.",
       sections: [
         { h: "La caution provisoire", p: [
           "Son montant est fixé par l'acheteur dans l'avis d'appel d'offres et le règlement de consultation. Elle prend généralement la forme d'un récépissé ou d'une attestation de caution personnelle et solidaire délivrée par un établissement bancaire.",
-          "Vérifiez l'intitulé exact du marché, la référence, le montant et la durée de validité : une erreur sur l'un de ces éléments peut entraîner le rejet de l'offre." ] },
+          "Vérifiez l'intitulé du marché, la référence, le montant et la durée de validité : une erreur sur l'un de ces éléments peut entraîner le rejet de l'offre." ] },
         { h: "Les pièces à contrôler systématiquement", p: [], list: [
           "Déclaration sur l'honneur dûment signée",
           "Pouvoirs du signataire (statuts, procès-verbal, délégation)",
           "Caution provisoire conforme (montant, référence, validité)",
           "Convention de groupement, le cas échéant",
-          "Attestations fiscales et sociales en cours de validité lorsqu'elles sont demandées"
-        ] },
+          "Attestations fiscales et sociales en cours de validité lorsqu'elles sont demandées" ] },
         { h: "La bonne pratique", p: [
-          "Tenez un dossier administratif « permanent » à jour (attestations, statuts, pouvoirs, accréditations) et faites relire chaque dossier par une seconde personne avant le dépôt." ],
+          "Tenez un dossier administratif permanent à jour et faites relire chaque dossier par une seconde personne avant le dépôt." ],
           callout: "La liste exacte des pièces dépend de chaque consultation : le règlement de consultation fait toujours foi." }
       ] },
-    { slug: "erreurs-offre-audit-expertise", cat: "Conseils pratiques", minutes: 6, art: "list",
-      titre: "10 erreurs qui font perdre un appel d'offres d'audit ou d'expertise",
-      extrait: "Méthodologie générique, CV non conformes, portée d'accréditation inadaptée… les erreurs les plus fréquentes.",
+    { slug: "erreurs-appel-offres", cat: "Conseils pratiques", minutes: 6, art: "list",
+      titre: "10 erreurs qui font perdre un appel d'offres",
+      extrait: "Pièces manquantes, méthodologie générique, prix incohérents… les erreurs les plus fréquentes et comment les éviter.",
       sections: [
         { h: "Les erreurs administratives", p: [], list: [
           "1. Caution provisoire avec une mauvaise référence ou un montant erroné",
           "2. Pouvoirs du signataire absents ou expirés",
-          "3. Pièce placée dans le mauvais dossier (administratif / technique / financier)"
-        ] },
+          "3. Pièce placée dans le mauvais dossier" ] },
         { h: "Les erreurs techniques", p: [], list: [
-          "4. Note méthodologique « copier-coller » sans lien avec le CPS",
-          "5. CV d'auditeurs sans les qualifications exigées (Lead Auditor, secteur)",
-          "6. Portée d'accréditation qui ne couvre pas les essais ou grandeurs demandés",
+          "4. Note méthodologique générique, sans lien avec le cahier des charges",
+          "5. CV ou références qui ne correspondent pas aux exigences",
+          "6. Certification ou qualification demandée non fournie",
           "7. Références non justifiées par des attestations",
-          "8. Nombre de jours-auditeur sous-estimé par rapport au périmètre"
-        ] },
+          "8. Planning irréaliste par rapport au délai d'exécution" ] },
         { h: "Les erreurs financières", p: [], list: [
           "9. Incohérence entre le bordereau des prix et le détail estimatif",
-          "10. Offre anormalement basse non justifiée"
-        ] },
+          "10. Offre anormalement basse non justifiée" ] },
         { h: "Comment les éviter", p: [
-          "Utilisez une check-list par consultation, faites relire l'offre par un tiers et gardez une bibliothèque de méthodologies par type de mission, adaptées à chaque fois au cahier des charges." ] }
+          "Une check-list par consultation, une relecture croisée et une bibliothèque de pièces à jour suffisent à éliminer la plupart de ces erreurs." ] }
       ] },
-    { slug: "veille-appels-offres-audit", cat: "Veille", minutes: 4, art: "search",
-      titre: "Organiser sa veille d'appels d'offres par domaine, norme et région",
-      extrait: "Paramétrer des alertes utiles, éviter le bruit et ne plus rater une mission adaptée à vos accréditations.",
+    { slug: "bons-de-commande-publics", cat: "Marchés publics", minutes: 4, art: "search",
+      titre: "Bons de commande publics : des marchés rapides pour les TPE et PME",
+      extrait: "Montants plus modestes, délais courts, procédure simplifiée : une porte d'entrée idéale vers la commande publique.",
       sections: [
-        { h: "Partir de vos compétences", p: [
-          "La meilleure veille part de ce que vous savez faire et de ce que vous pouvez prouver : vos accréditations, vos référentiels et vos zones d'intervention. Créez une alerte par couple « domaine × région » plutôt qu'une alerte très large." ] },
-        { h: "Utiliser les bons mots-clés", p: [
-          "Les acheteurs n'utilisent pas toujours le vocabulaire des auditeurs. Pensez aux synonymes :" ],
-          list: ["« contrôle réglementaire », « vérification périodique », « inspection »", "« étalonnage », « vérification métrologique », « métrologie »", "« diagnostic », « expertise », « évaluation »"] },
-        { h: "Fixer un rythme", p: [
-          "Une revue quotidienne des nouvelles opportunités (cinq minutes) et une revue hebdomadaire des marchés suivis (reports, rectificatifs, résultats) suffisent pour la plupart des cabinets." ] }
+        { h: "Qu'est-ce qu'un bon de commande ?", p: [
+          "C'est une procédure simplifiée qui permet à l'acheteur public de commander des prestations de montant limité, dans le plafond fixé par la réglementation en vigueur, après mise en concurrence par devis." ] },
+        { h: "Pourquoi s'y intéresser", p: [], list: [
+          "Des dossiers plus légers que pour un appel d'offres",
+          "Des délais de réponse courts : la réactivité fait la différence",
+          "Une façon de constituer des références auprès des acheteurs publics" ] },
+        { h: "Comment ne pas les rater", p: [
+          "Les délais sont courts : une veille quotidienne et des alertes ciblées par secteur et par ville sont indispensables. Préparez à l'avance un modèle de devis et vos pièces administratives." ] }
       ] },
-    { slug: "groupement-sous-traitance", cat: "Partenariats", minutes: 5, art: "people",
-      titre: "Groupement ou sous-traitance : répondre à plusieurs à un marché d'expertise",
-      extrait: "Accréditation manquante, références insuffisantes, mission pluridisciplinaire : comment s'associer.",
+    { slug: "digitaliser-systeme-qualite", cat: "Outils qualité", minutes: 5, art: "people",
+      titre: "Digitaliser son système qualité : par où commencer ?",
+      extrait: "Documents, audits, non-conformités, étalonnages : remplacer les fichiers dispersés par un outil unique, sans tout bouleverser.",
       sections: [
-        { h: "Pourquoi s'associer ?", p: [
-          "Les marchés d'audit et d'expertise combinent souvent plusieurs compétences : un audit énergétique avec un volet fluides, un contrôle qualité de travaux avec un laboratoire accrédité, une certification avec un accompagnement préalable." ] },
-        { h: "Groupement conjoint ou solidaire", p: [
-          "Dans un groupement conjoint, chaque membre s'engage sur sa part de prestations ; dans un groupement solidaire, chacun s'engage sur la totalité du marché. Le mandataire représente le groupement auprès de l'acheteur. La convention de groupement précise la répartition des prestations." ] },
-        { h: "La sous-traitance", p: [
-          "Le titulaire reste seul responsable vis-à-vis de l'acheteur. Vérifiez si le cahier des charges limite la part sous-traitable ou exige de déclarer les sous-traitants." ],
-          callout: "Les annonces de partenariat QualiMarchés permettent de trouver un laboratoire, un auditeur ou un expert pour compléter votre offre." }
+        { h: "Les signes qu'il est temps", p: [], list: [
+          "Plusieurs versions d'une même procédure circulent",
+          "Les actions correctives se perdent entre deux réunions",
+          "Les échéances d'étalonnage sont suivies dans des tableurs dispersés",
+          "La préparation d'un audit prend des jours" ] },
+        { h: "Commencer petit, mais bien", p: [
+          "Démarrez par le module qui fait le plus mal aujourd'hui — souvent la gestion documentaire ou le suivi des non-conformités — puis étendez progressivement. Reprenez vos fichiers existants plutôt que de tout ressaisir." ] },
+        { h: "Les clés de l'adoption", p: [
+          "Un outil paramétré selon vos processus, des utilisateurs formés et un référent interne : c'est ce qui fait la différence entre un logiciel installé et un logiciel utilisé." ],
+          callout: "Nous paramétrons nos outils qualité selon vos processus et formons vos équipes à leur utilisation." }
       ] }
   ];
 
   const faq = [
-    ["Quelles opportunités trouve-t-on sur QualiMarchés ?", "Uniquement des missions qui concernent les cabinets d'audit qualité, de contrôle et d'expertise : audits et certifications ISO, contrôles réglementaires, inspections, étalonnage, essais en laboratoire, audits HSE et énergétiques, expertises et accompagnement qualité. Appels d'offres publics, bons de commande et consultations privées sont réunis."],
-    ["L'inscription est-elle gratuite ?", "Oui. La création d'un compte, la recherche et la consultation des opportunités sont gratuites. Certaines fonctionnalités avancées (nombre d'alertes, lecture du DCE, suivi des résultats) peuvent dépendre de votre offre."],
-    ["D'où proviennent les données ?", "Des portails et publications officiels des acheteurs publics, ainsi que des consultations privées transmises par les donneurs d'ordres. Chaque fiche renvoie vers la source et les documents officiels font toujours foi."],
-    ["Comment créer une alerte ?", "Lancez une recherche avec vos critères (domaine, norme, région, budget), puis cliquez sur « Créer une alerte ». Vous recevez un récapitulatif par e-mail selon la fréquence choisie."],
-    ["Qu'est-ce que la lecture du DCE ?", "Une liste structurée des pièces à fournir (administratives, techniques, financières), générée à partir du type de mission et à cocher au fil de votre préparation. Elle ne remplace pas la lecture du règlement de consultation."],
-    ["Puis-je publier une annonce de partenariat ?", "Oui, gratuitement. Les annonces (recherche de laboratoire, d'auditeurs, de partenaires de groupement) sont vérifiées avant publication."],
-    ["Vous pouvez m'aider à préparer ma soumission ?", "Oui. Notre équipe peut vous accompagner sur l'analyse du dossier, la préparation des pièces et le dépôt. Contactez-nous via WhatsApp ou par e-mail."],
-    ["Mes données sont-elles protégées ?", "Vos informations d'entreprise et vos recherches restent confidentielles et ne sont jamais partagées avec les acheteurs ou d'autres utilisateurs sans votre accord."]
+    ["Que propose votre cabinet ?", "Trois métiers complémentaires : l'audit et le conseil qualité (diagnostic, accompagnement à la certification ISO, audits internes, formation), des outils qualité informatisés pour piloter votre système au quotidien, et l'accompagnement des entreprises pour répondre aux appels d'offres publics."],
+    ["La consultation des marchés publics est-elle gratuite ?", "Oui. La recherche et la consultation des marchés sont libres. La création d'un compte gratuit permet en plus de recevoir des alertes par secteur et par ville."],
+    ["Comment se passe l'accompagnement à un appel d'offres ?", "Nous analysons le dossier de consultation avec vous, vérifions votre éligibilité, montons les dossiers administratif, technique et financier, relisons l'ensemble et vous assistons pour le dépôt. Vous restez décisionnaire à chaque étape."],
+    ["Combien coûte l'accompagnement ?", "Chaque marché est différent : nous établissons un devis selon la complexité du dossier et le niveau d'accompagnement souhaité, après un premier échange sans engagement."],
+    ["Pouvez-vous nous accompagner jusqu'à la certification ISO ?", "Oui, du diagnostic jusqu'à l'audit de certification. La certification elle-même est délivrée par un organisme certificateur accrédité et indépendant, que nous vous aidons à choisir."],
+    ["Que couvrent vos outils qualité informatisés ?", "Gestion documentaire, audits, non-conformités et actions correctives, indicateurs, équipements et étalonnage, risques, réclamations et fournisseurs. Les modules sont paramétrés selon vos processus."],
+    ["Intervenez-vous partout au Maroc ?", "Nous intervenons sur site et à distance. Contactez-nous pour organiser la mission selon votre localisation."],
+    ["Mes informations restent-elles confidentielles ?", "Oui. Les documents et informations que vous nous confiez sont traités de façon strictement confidentielle et ne sont jamais partagés sans votre accord."]
   ];
 
-  return { domaines, normes, sources, types, regions, regionOf, opportunites, piecesTechniques, annonces, guides, faq };
+  return { categories, secteurs, sources, types, regions, regionOf, marches, piecesTechniques, modules, normes, guides, faq };
 })();
