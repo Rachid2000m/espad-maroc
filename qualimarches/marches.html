@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appels d'offres audit qualité, contrôle et expertise au Maroc | QualiMarchés</title>
+<meta name="description" content="Recherchez les appels d'offres, bons de commande et consultations privées d'audit ISO, contrôle technique, étalonnage, essais, HSE, énergie et expertise au Maroc.">
+<meta name="theme-color" content="#0b1a33">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="marches">
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="list-hero">
+    <div class="container">
+      <div class="list-hero-top">
+        <nav class="seg" aria-label="Type d'opportunité" data-seg>
+          <a href="marches.html" data-type="">Toutes</a>
+          <a href="marches.html?type=ao" data-type="ao">Appels d'offres</a>
+          <a href="marches.html?type=bc" data-type="bc">Bons de commande</a>
+          <a href="marches.html?type=prive" data-type="prive">Privé</a>
+          <a href="marches.html?vue=favoris" data-type="favoris">★ Favoris</a>
+        </nav>
+        <span class="upd">Opportunités mises à jour le <span data-today></span></span>
+      </div>
+      <h1 data-title>Appels d'offres audit qualité, contrôle et expertise au Maroc</h1>
+      <p class="sub" data-subtitle>Trouvez facilement les missions qui correspondent à vos accréditations et à vos zones d'intervention.</p>
+      <div class="kpis">
+        <div class="kpi"><strong data-kpi="total">—</strong><span>opportunités ouvertes</span></div>
+        <div class="kpi"><strong data-kpi="results">—</strong><span>résultats</span></div>
+        <div class="kpi"><strong data-kpi="tpe">—</strong><span>ouvertes TPE/PME</span></div>
+        <div class="kpi"><strong data-kpi="sources">—</strong><span>sources</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="list-wrap">
+    <div class="container">
+      <div class="source-bar" role="group" aria-label="Sources" data-sources></div>
+
+      <form class="search-card" role="search" data-search>
+        <h2>Rechercher une mission</h2>
+        <div class="row">
+          <label class="sr-only" for="q">Mots-clés</label>
+          <input class="input" id="q" name="q" type="search" placeholder="Référence, objet, norme, acheteur ou ville…" autocomplete="off">
+          <button class="btn btn-blue" type="button" data-alert style="border-radius:10px">Créer une alerte</button>
+        </div>
+        <div class="quick-filters" role="group" aria-label="Filtres rapides" data-quick>
+          <button type="button" class="chip" data-q="publie" data-v="0">Aujourd'hui</button>
+          <button type="button" class="chip" data-q="publie" data-v="3">Publiés depuis 3 jours</button>
+          <button type="button" class="chip" data-q="cloture" data-v="7">Clôture sous 7 jours</button>
+          <button type="button" class="chip" data-q="dce" data-v="1">DCE disponible</button>
+          <button type="button" class="chip" data-q="tpe" data-v="1">TPE/PME</button>
+        </div>
+      </form>
+
+      <div class="list-layout">
+        <aside class="filters" id="filters" aria-label="Affiner la recherche" data-filters>
+          <div class="filters-head"><h2>Affiner la recherche</h2><button type="button" data-reset>Effacer</button></div>
+
+          <div class="filter-group"><h3>Domaine d'intervention</h3><div data-facet="domaine"></div></div>
+
+          <details class="filter-group" open><summary>Référentiel / norme</summary>
+            <p class="filter-help">Normes citées dans l'avis ou exigées des candidats.</p>
+            <div data-facet="norme"></div></details>
+
+          <details class="filter-group" open><summary>Lieu d'exécution</summary>
+            <label class="form-label" for="f-region" style="display:block;margin:8px 0 4px">Région</label>
+            <select class="select" id="f-region" data-f="region"></select>
+            <label class="form-label" for="f-ville" style="display:block;margin:2px 0 4px">Ville</label>
+            <select class="select" id="f-ville" data-f="ville"></select></details>
+
+          <details class="filter-group"><summary>Acheteur</summary>
+            <label class="sr-only" for="f-acheteur">Acheteur</label>
+            <select class="select" id="f-acheteur" data-f="acheteur" style="margin-top:8px"></select></details>
+
+          <details class="filter-group"><summary>Budget estimé (DH)</summary>
+            <div class="range" style="margin-top:8px">
+              <label><span class="sr-only">Minimum</span><input class="input" type="number" min="0" step="10000" placeholder="Min" data-f="min"></label>
+              <label><span class="sr-only">Maximum</span><input class="input" type="number" min="0" step="10000" placeholder="Max" data-f="max"></label>
+            </div></details>
+
+          <details class="filter-group"><summary>Conditions</summary>
+            <label class="filter-opt"><input type="checkbox" data-f="tpe" value="1"><span>Ouvert / réservé TPE/PME</span></label>
+            <label class="filter-opt"><input type="checkbox" data-f="dce" value="1"><span>DCE disponible</span></label>
+            <label class="filter-opt"><input type="checkbox" data-f="sanscaution" value="1"><span>Sans caution provisoire</span></label></details>
+        </aside>
+
+        <div>
+          <div class="results-head">
+            <div>
+              <div class="count" data-count aria-live="polite">—</div>
+              <div class="summary" data-summary></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button class="btn btn-outline btn-sm filters-toggle" type="button" aria-controls="filters" aria-expanded="false" data-toggle-filters>Filtres</button>
+              <button class="btn btn-outline btn-sm" type="button" data-export>Exporter (CSV)</button>
+              <label>Trier
+                <select class="select" data-f="tri">
+                  <option value="recent">Plus récents</option>
+                  <option value="cloture">Date limite proche</option>
+                  <option value="montant-desc">Estimation décroissante</option>
+                  <option value="montant-asc">Estimation croissante</option>
+                </select></label>
+            </div>
+          </div>
+          <div data-results></div>
+          <nav class="pagination" aria-label="Pagination" data-pages></nav>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/marches.js"></script>
+</body>
+</html>

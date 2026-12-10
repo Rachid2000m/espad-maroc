@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un compte | QualiMarchés</title>
+<meta name="description" content="Créez gratuitement votre compte QualiMarchés : alertes, favoris, suivi des marchés d'audit et d'expertise.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1a33">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="inscription">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="auth-wrap">
+    <aside class="auth-side">
+      <span class="eyebrow" style="color:var(--gold-2)">QualiMarchés</span>
+      <h2>Ne ratez plus une mission adaptée à vos accréditations.</h2>
+      <p>Inscription gratuite, sans engagement. Paramétrez votre première alerte en deux minutes.</p>
+      <ul class="check-list">
+        <li>Appels d'offres, bons de commande et consultations privées de votre métier</li>
+        <li>Alertes par domaine, norme et région</li>
+        <li>Lecture du DCE, suivi des marchés et favoris</li>
+        <li>Annonces de partenariat entre cabinets, laboratoires et experts</li>
+      </ul>
+    </aside>
+    <div class="auth-main">
+      <div class="auth-card">
+        <h1>Créer un compte</h1>
+        <p class="sub">Gratuit pour les cabinets, organismes, laboratoires et experts indépendants.</p>
+        <form data-auth="signup" novalidate>
+          <div class="form-grid">
+            <div class="form-field full"><label for="s-org">Raison sociale</label><input class="input" id="s-org" name="org" required autocomplete="organization" placeholder="Nom de votre cabinet ou organisme"></div>
+            <div class="form-field"><label for="s-type">Type d'organisme</label>
+              <select class="select" id="s-type" name="type">
+                <option>Organisme de certification</option><option>Bureau de contrôle / inspection</option><option>Laboratoire d'essais / d'étalonnage</option>
+                <option>Cabinet d'expertise</option><option>Cabinet de conseil qualité / HSE / énergie</option><option>Auditeur / expert indépendant</option><option>Autre</option>
+              </select></div>
+            <div class="form-field"><label for="s-ville">Ville</label><select class="select" id="s-ville" name="ville" data-villes></select></div>
+            <fieldset class="form-field full" style="border:0;padding:0;margin:0">
+              <legend class="form-label" style="margin-bottom:8px">Domaines d'intervention <span style="color:var(--muted);font-weight:500">(pour vos alertes)</span></legend>
+              <div class="domain-checks" data-domaines></div>
+            </fieldset>
+            <div class="form-field"><label for="s-name">Nom complet</label><input class="input" id="s-name" name="name" required autocomplete="name"></div>
+            <div class="form-field"><label for="s-tel">Téléphone</label><input class="input" id="s-tel" name="tel" type="tel" autocomplete="tel" placeholder="+212 …"></div>
+            <div class="form-field full"><label for="s-mail">E-mail professionnel</label><input class="input" id="s-mail" name="email" type="email" required autocomplete="email" placeholder="vous@cabinet.ma"></div>
+            <div class="form-field full"><label for="s-pass">Mot de passe <span style="color:var(--muted);font-weight:500">(8 caractères minimum)</span></label><input class="input" id="s-pass" name="password" type="password" required minlength="8" autocomplete="new-password"></div>
+            <label class="checkbox full"><input type="checkbox" name="cgu" required> J'accepte les conditions d'utilisation et la politique de confidentialité.</label>
+            <div class="full" data-msg role="alert"></div>
+            <div class="full"><button class="btn btn-ink btn-lg btn-block" type="submit">Créer mon compte gratuit</button></div>
+          </div>
+        </form>
+        <p class="auth-switch">Déjà inscrit ? <a href="connexion.html">Se connecter</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

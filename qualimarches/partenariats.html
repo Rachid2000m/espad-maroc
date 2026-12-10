@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annonces de partenariat et sous-traitance — audit, contrôle, expertise | QualiMarchés</title>
+<meta name="description" content="Trouvez un laboratoire accrédité, un auditeur ou un partenaire de groupement pour répondre aux appels d'offres d'audit, de contrôle et d'expertise au Maroc.">
+<meta name="theme-color" content="#0b1a33">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="partenariats">
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <div class="row">
+        <div>
+          <h1>Annonces de partenariat et sous-traitance</h1>
+          <p>Trouvez un laboratoire accrédité, un auditeur qualifié ou un partenaire de groupement pour répondre aux marchés d'audit, de contrôle et d'expertise — ou proposez vos compétences. Les annonces sont gratuites et vérifiées avant publication.</p>
+        </div>
+        <button class="btn btn-violet btn-lg" type="button" data-publish>Publier une annonce</button>
+      </div>
+
+      <form class="filter-bar" data-filter-form role="search">
+        <div class="form-field"><label for="p-dom">Domaine</label><select class="select" id="p-dom" name="domaine"></select></div>
+        <div class="form-field"><label for="p-reg">Région</label><select class="select" id="p-reg" name="region"></select></div>
+        <div class="form-field"><label for="p-q">Mot-clé</label><input class="input" id="p-q" name="q" type="search" placeholder="Ex. ISO/IEC 17025, auditeur HACCP, CND"></div>
+        <button class="btn btn-violet" type="submit">Filtrer</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section-sm" style="background:var(--cream);padding-top:18px">
+    <div class="container">
+      <div class="chip-groups">
+        <div role="group" aria-label="Sens de l'annonce" data-chips="sens">
+          <button class="chip is-active" type="button" data-v="">Toutes</button>
+          <button class="chip" type="button" data-v="cherche">Cherche</button>
+          <button class="chip" type="button" data-v="propose">Propose</button>
+        </div>
+        <div role="group" aria-label="Type d'annonce" data-chips="nature">
+          <button class="chip is-active" type="button" data-v="">Tous types</button>
+          <button class="chip" type="button" data-v="partenariat">Partenariat / groupement</button>
+          <button class="chip" type="button" data-v="sous-traitance">Sous-traitance</button>
+          <button class="chip" type="button" data-v="mission">Mission ponctuelle</button>
+        </div>
+      </div>
+      <p class="form-note" data-count style="margin-bottom:14px"></p>
+      <div data-annonces></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/partenariats.js"></script>
+</body>
+</html>
