@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marchés publics au Maroc : appels d'offres et bons de commande | QualiMarchés</title>
+<meta name="description" content="Appels d'offres et bons de commande publics en cours au Maroc, dans tous les secteurs : travaux, services et fournitures. Recherche, filtres, alertes gratuites et accompagnement pour y répondre.">
+<meta name="theme-color" content="#2443e0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="marches">
+<div id="site-header"></div>
+
+<main id="main">
+  <section class="list-top zellige">
+    <div class="container">
+      <nav class="seg" aria-label="Type de marché" data-seg>
+        <a href="marches.html" data-type="">Tous</a>
+        <a href="marches.html?type=ao" data-type="ao">Appels d'offres</a>
+        <a href="marches.html?type=bc" data-type="bc">Bons de commande</a>
+        <a href="marches.html?vue=favoris" data-type="favoris">Mes favoris</a>
+      </nav>
+      <h1 data-title>Marchés publics au Maroc</h1>
+      <p class="sub" data-subtitle>Appels d'offres et bons de commande en cours dans tous les secteurs.</p>
+      <div class="kpis">
+        <div class="kpi"><strong data-kpi="total">—</strong><span>marchés ouverts</span></div>
+        <div class="kpi"><strong data-kpi="results">—</strong><span>correspondent à votre recherche</span></div>
+        <div class="kpi"><strong data-kpi="soon">—</strong><span>clôturent sous 7 jours</span></div>
+        <div class="kpi"><strong data-kpi="iso">—</strong><span>demandent une certification</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="list-body">
+    <div class="container">
+      <form class="search-panel" role="search" data-search>
+        <div class="row">
+          <label class="field-ico"><span class="sr-only">Mots-clés</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" name="q" type="search" placeholder="Objet, acheteur, ville, référence, norme…" autocomplete="off">
+          </label>
+          <button class="btn btn-cobalt btn-lg" type="button" data-alert>Recevoir ces marchés par e-mail</button>
+        </div>
+        <div class="quick" role="group" aria-label="Filtres rapides" data-quick>
+          <button type="button" class="chip" data-q="publie" data-v="1">Publiés depuis 24 h</button>
+          <button type="button" class="chip" data-q="publie" data-v="7">Cette semaine</button>
+          <button type="button" class="chip" data-q="cloture" data-v="7">Clôture sous 7 jours</button>
+          <button type="button" class="chip" data-q="iso" data-v="1">Certification demandée</button>
+          <button type="button" class="chip" data-q="tpe" data-v="1">TPE/PME</button>
+        </div>
+      </form>
+
+      <div class="list-layout">
+        <aside class="filters" id="filters" aria-label="Affiner la recherche" data-filters>
+          <div class="filters-head"><h2>Affiner</h2><button type="button" data-reset>Tout effacer</button></div>
+
+          <div class="fgroup"><h3>Catégorie</h3><div data-facet="categorie"></div></div>
+
+          <details class="fgroup" open><summary>Secteur d'activité</summary><div data-facet="secteur"></div></details>
+
+          <details class="fgroup" open><summary>Lieu d'exécution</summary>
+            <div style="margin-top:8px">
+              <label class="sr-only" for="f-region">Région</label>
+              <select class="select" id="f-region" data-f="region"></select>
+              <label class="sr-only" for="f-ville">Ville</label>
+              <select class="select" id="f-ville" data-f="ville"></select>
+            </div></details>
+
+          <details class="fgroup"><summary>Acheteur</summary>
+            <label class="sr-only" for="f-acheteur">Acheteur</label>
+            <select class="select" id="f-acheteur" data-f="acheteur" style="margin-top:8px"></select></details>
+
+          <details class="fgroup"><summary>Budget estimé (DH)</summary>
+            <div class="range" style="margin-top:8px">
+              <label><span class="sr-only">Minimum</span><input class="input" type="number" min="0" step="10000" placeholder="Min" data-f="min"></label>
+              <label><span class="sr-only">Maximum</span><input class="input" type="number" min="0" step="10000" placeholder="Max" data-f="max"></label>
+            </div></details>
+
+          <details class="fgroup" open><summary>Conditions</summary>
+            <label class="fopt"><input type="checkbox" data-f="iso"><span>Certification demandée</span></label>
+            <label class="fopt"><input type="checkbox" data-f="tpe"><span>Ouvert / réservé TPE/PME</span></label>
+            <label class="fopt"><input type="checkbox" data-f="dce"><span>DCE disponible</span></label>
+            <label class="fopt"><input type="checkbox" data-f="sanscaution"><span>Sans caution provisoire</span></label></details>
+        </aside>
+
+        <div>
+          <div class="results-head">
+            <div>
+              <div class="count" data-count aria-live="polite">—</div>
+              <div class="summary" data-summary></div>
+            </div>
+            <div class="tools">
+              <button class="btn btn-line btn-sm filters-toggle" type="button" aria-controls="filters" aria-expanded="false" data-toggle-filters>Filtres</button>
+              <button class="btn btn-line btn-sm" type="button" data-export>Exporter (CSV)</button>
+              <label class="sr-only" for="f-tri">Trier</label>
+              <select class="select" id="f-tri" data-f="tri">
+                <option value="recent">Plus récents</option>
+                <option value="cloture">Date limite proche</option>
+                <option value="montant-desc">Estimation décroissante</option>
+                <option value="montant-asc">Estimation croissante</option>
+              </select>
+            </div>
+          </div>
+          <div data-results></div>
+          <nav class="pagination" aria-label="Pagination" data-pages></nav>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/marches.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer votre espace client gratuit | QualiMarchés</title>
+<meta name="description" content="Créez gratuitement votre espace client : alertes sur les marchés publics de votre secteur, favoris, suivi des marchés et demandes d'accompagnement.">
+<meta name="theme-color" content="#2443e0">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="inscription">
+<div id="site-header"></div>
+
+<main id="main">
+  <div class="auth">
+    <aside class="auth-side zellige on-dark">
+      <span class="kicker">Espace client gratuit</span>
+      <h2>Ne ratez plus un marché public de votre secteur</h2>
+      <p>Inscription gratuite et sans engagement. Choisissez vos secteurs : vous recevez les nouveaux marchés par e-mail.</p>
+      <ul class="ticks">
+        <li>Alertes par secteur et par ville</li>
+        <li>Favoris, suivi des marchés et export</li>
+        <li>Demande d'accompagnement en un clic</li>
+        <li>Guides pratiques pour vos candidatures</li>
+      </ul>
+    </aside>
+    <div class="auth-main">
+      <div class="auth-card">
+        <h1>Créer mon espace</h1>
+        <p class="sub">Pour les entreprises de tous les secteurs qui répondent aux marchés publics.</p>
+        <form data-auth="signup" novalidate>
+          <div class="form-grid">
+            <div class="field full"><label for="s-org">Raison sociale</label><input class="input" id="s-org" name="org" required autocomplete="organization" placeholder="Nom de votre entreprise"></div>
+            <div class="field"><label for="s-taille">Taille</label>
+              <select class="select" id="s-taille" name="taille">
+                <option>TPE (&lt; 10 salariés)</option><option>PME (10 à 200)</option><option>Grande entreprise</option><option>Indépendant</option>
+              </select></div>
+            <div class="field"><label for="s-ville">Ville</label><select class="select" id="s-ville" name="ville" data-villes></select></div>
+            <fieldset class="field full" style="border:0;padding:0;margin:0">
+              <legend class="label" style="margin-bottom:8px">Secteurs qui vous intéressent <small style="color:var(--muted);font-weight:500">(pour vos alertes)</small></legend>
+              <div class="cols-2" data-secteurs></div>
+            </fieldset>
+            <div class="field"><label for="s-name">Nom complet</label><input class="input" id="s-name" name="name" required autocomplete="name"></div>
+            <div class="field"><label for="s-tel">Téléphone</label><input class="input" id="s-tel" name="tel" type="tel" autocomplete="tel" placeholder="06 00 00 00 00"></div>
+            <div class="field full"><label for="s-mail">E-mail</label><input class="input" id="s-mail" name="email" type="email" required autocomplete="email" placeholder="vous@entreprise.ma"></div>
+            <div class="field full"><label for="s-pass">Mot de passe <small>(8 caractères minimum)</small></label><input class="input" id="s-pass" name="password" type="password" required minlength="8" autocomplete="new-password"></div>
+            <label class="check full"><input type="checkbox" name="cgu" required> <span>J'accepte les conditions d'utilisation et la politique de confidentialité.</span></label>
+            <div class="full" data-msg role="alert"></div>
+            <div class="full"><button class="btn btn-coral btn-lg btn-block" type="submit">Créer mon espace gratuit</button></div>
+          </div>
+        </form>
+        <p class="auth-switch">Déjà inscrit ? <a href="connexion.html">Se connecter</a></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>
